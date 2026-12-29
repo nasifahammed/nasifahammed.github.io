@@ -150,8 +150,10 @@ input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--ink);cursor
 .links a,.links span{display:block;padding:12px 24px;font-weight:600;text-decoration:none;color:#fff;background:var(--glass);border:1px solid var(--edge);border-radius:16px;box-shadow:var(--glow)}
 .links a:hover{background:var(--hot);color:var(--night)}
 .end{margin-top:52px;font-size:15px}
-@container (min-width:620px) and (max-width:859.9px){:is(#tours,#skillhome) .shots{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:20px}:is(#tours,#skillhome) .big{font-size:18px}:is(#tours,#skillhome) .say{padding:20px 18px}}
-@container(min-width:860px){:is(#tours,#skillhome) .shots{grid-template-columns:repeat(3,minmax(0,1fr))!important}:is(#tours,#skillhome) .big{font-size:26px}}
+/* skill cards: one under another, picture beside the words */
+@container(min-width:560px){#skillhome .shots{grid-template-columns:minmax(0,1fr);gap:24px}#skillhome .shot img{aspect-ratio:16/9}#skillhome .shot .big{font-size:clamp(22px,3vw,38px)}}
+@container (min-width:620px) and (max-width:859.9px){#tours .shots{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:20px}#tours .big{font-size:18px}#tours .say{padding:20px 18px}}
+@container(min-width:860px){#tours .shots{grid-template-columns:repeat(3,minmax(0,1fr))!important}#tours .big{font-size:26px}}
 @container(min-width:560px){.shots{grid-template-columns:repeat(2,minmax(0,1fr))}.shot.full,.shot.side{grid-column:1/-1}.shot.full img{aspect-ratio:16/10}.shot.cover img{aspect-ratio:4/3;object-position:50% 92%}.shot.side{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center}}
 @container(min-width:660px){.path{grid-template-columns:repeat(3,minmax(0,1fr))}.row.lead img{aspect-ratio:16/10;object-position:50% 88%}.me img{max-width:380px}.row:not(.lead){grid-template-columns:repeat(2,minmax(0,1fr))}.row:not(.lead) .say{padding-block:24px}.row.flip button,.row.flip svg{order:2}.two{grid-template-columns:repeat(2,minmax(0,1fr))}.about{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}.two:not(.about)>h2,.two:not(.about) .stack h2{font-size:clamp(23px,2.7vw,34px)}}
 
@@ -539,7 +541,7 @@ const SKILLS = [
   ["ai", "Made with AI", "operation-nasif", "operation-nasif-800.avif", "Games, a film and an app"],
   ["hand", "Controlled by hand", "doctor-strange", "doctor-strange-800.avif", "Camera projects"],
 ];
-$("skillcards").innerHTML = SKILLS.map(([k, name, f, a, x]) => `<a class="shot" href="#skill-${k}"><picture><source type="image/avif" srcset="images/${a}"><img src="images/${f}.webp" alt="" loading="lazy"></picture><span class="say"><span class="big">${name}</span>${x}<br>${$("skill-" + k).querySelectorAll(".shot, .habits > div").length} projects</span></a>`).join("");
+$("skillcards").innerHTML = SKILLS.map(([k, name, f, a, x]) => `<a class="shot side" href="#skill-${k}"><picture><source type="image/avif" srcset="images/${a}"><img src="images/${f}.webp" alt="" loading="lazy"></picture><span class="say"><span class="big">${name}</span>${x}<br>${$("skill-" + k).querySelectorAll(".shot, .habits > div").length} projects</span></a>`).join("");
 SKILLS.forEach(([k]) => {
   const e = $("skill-" + k), back = '<a href="#skills">All skills</a>';
   e.insertAdjacentHTML("afterbegin", `<div class="links pick">${back}${SKILLS.map(o => `<a href="#skill-${o[0]}"${o[0] === k ? ' aria-current="page"' : ""}>${o[1]}</a>`).join("")}</div>`);
