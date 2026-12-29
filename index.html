@@ -96,7 +96,7 @@ main{container-type:inline-size}
 .day h3{font-size:clamp(34px,5.4vw,68px)}.day p{font-size:18px;max-width:none}.day p:last-child{flex-basis:100%;color:#ffffffc7}
 a.shot{color:#fff;text-decoration:none}a.shot>.say{display:block;color:#ffffffd9}a.shot .big{color:#fff}a.shot:hover img{opacity:.82}a.shot:hover .big{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
 #tours .shot img{aspect-ratio:4/3;object-position:50% 78%}.shot.full img[src*="mc-jeep"],.shot.full img[src*="mc-dog"]{object-position:50% 40%}.shot img[src*="nodalia"]{object-position:50% 72%}
-#trips article{scroll-margin-top:60vh}.shot.cad img{height:auto;aspect-ratio:1040/650!important;background:#212830}.mail{margin:22px 0 0;font-size:clamp(17px,2.2vw,22px)}.mail a{display:inline-block;padding:8px 0;color:#fff;font-weight:600;text-underline-offset:5px;overflow-wrap:anywhere}/* the big name: letters drop in one after another, then a warm light passes down them now and then */
+#trips article{scroll-margin-top:60vh}.shot.plan img{height:auto;aspect-ratio:1!important;background:#212830}@container(min-width:560px){.shot.plan{grid-template-columns:minmax(0,11fr) minmax(0,9fr)!important}.shot.plan img{align-self:stretch;height:100%;object-fit:contain}}.shot.cad img{height:auto;aspect-ratio:1040/650!important;background:#212830}.mail{margin:22px 0 0;font-size:clamp(17px,2.2vw,22px)}.mail a{display:inline-block;padding:8px 0;color:#fff;font-weight:600;text-underline-offset:5px;overflow-wrap:anywhere}/* the big name: letters drop in one after another, then a warm light passes down them now and then */
 .ch,.wd{display:inline-block}
 @media(prefers-reduced-motion:no-preference){
  #big{cursor:pointer;-webkit-tap-highlight-color:transparent}
@@ -263,6 +263,7 @@ body:not(.inner) .panel{grid-row:1;position:static}body:not(.inner) main{grid-co
  <h3 class="ideas">My CAD work</h3>
  <!-- EDIT HERE: one <div class="shot full cad"> block per drawing -->
  <div class="shots">
+  <div class="shot side plan"><picture><source type="image/avif" srcset="images/cad-medical.avif"><img src="images/cad-medical.webp" loading="lazy" width="1000" height="1000" alt="AutoCAD floor plan of a medical center: four doctor chambers on the left, X-ray and first aid at the top, a waiting area in the middle, washrooms, reception, lift and stairs on the right, a medicine corner beside the main door"></picture><p class="say"><span class="big">Medical center design</span>A floor layout for the BUET medical center that I drew in AutoCAD. The waiting area sits in the middle, and all four doctor chambers open straight onto it. X-ray and first aid are side by side, and the medicine corner is right beside the main door.</p></div>
   <div class="shot full cad"><img src="images/cad-plate.webp" loading="lazy" width="1040" height="650" alt="AutoCAD drawing of a flat part with a round body, two holes, a slot in the middle and a rounded arm, with sizes marked"><p class="say"><span class="big">Drawn in AutoCAD</span>A part I drew in 2D. It has a curved body, two round holes, a slot in the middle and an arm with a rounded end, with the sizes marked on the drawing.</p></div>
  </div>
  <h3 class="ideas">Made with AI</h3>
