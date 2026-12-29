@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nasif Ahammed Chy</title>
+<meta name="description" content="Nasif Ahammed Chy, Industrial and Production Engineering student at BUET. Mountains, football, photos and engineering.">
+<link rel="canonical" href="https://nasifahammed.github.io/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://nasifahammed.github.io/">
+<meta property="og:title" content="Nasif Ahammed Chy">
+<meta property="og:description" content="Industrial and Production Engineering student at BUET. Mountains, football, photos and engineering.">
+<meta property="og:image" content="https://nasifahammed.github.io/images/share.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%238f1d22'/%3E%3Cpath d='M18 48V16h8l12 18V16h8v32h-8L26 30v18z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;900&family=Zen+Dots&family=Geist+Mono:wght@400;600&family=Hind+Siliguri:wght@700&display=swap">
+<style>
+:root{--or:#e4502f;--sky:#8db4f7;--deep:#12382a;--ink:#fff;--hot:#fff;--alert:#ff9a78;--night:#14110c;--glow:none;--glass:#ffffff12;--edge:#ffffff5c}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;color-scheme:dark;color:var(--ink);font:17px/1.55 Archivo,Helvetica,Arial,sans-serif;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);overflow-x:clip}
+h1,h2,h3,.big{font-weight:900;line-height:1;margin:0;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:clamp(34px,4.6vw,52px)}
+p{margin:0;max-width:60ch}img{display:block;max-width:100%}a{color:inherit}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+
+/* options on top */
+body{padding-top:56px}
+.opts{position:fixed;inset:0 0 auto;z-index:3;height:56px;display:flex;justify-content:safe center;gap:clamp(2px,.8vw,20px);padding:0 10px;overflow-x:auto;scrollbar-width:none;background:var(--night);font-family:"Geist Mono",ui-monospace,Menlo,monospace}
+.opts::-webkit-scrollbar{display:none}
+.opts a{flex:none;min-height:0;margin:8px 0;padding:0 clamp(9px,1.2vw,13px);border:1px solid transparent;border-radius:12px;font-size:14px;font-weight:600;letter-spacing:0;color:var(--ink)}
+.opts a:hover{background:#ffffff14}
+.opts a[aria-current]{border-color:var(--edge);background:#ffffff1f}
+.opts a:focus-visible{outline-offset:-3px}
+
+/* orange panel */
+.panel{color:#000}
+.panel{grid-row:1/3;position:sticky;top:56px;height:calc(100vh - 56px);height:calc(100dvh - 56px);background:var(--or);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;overflow:auto}
+h1{writing-mode:vertical-rl;font-size:min(26vw,18vh);line-height:.8;letter-spacing:-.03em}
+.hide{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.panel button{min-height:44px;padding:0 16px;border:0;background:none;color:#000;font:500 20px Archivo,Helvetica,Arial,sans-serif;cursor:pointer}
+.panel button:hover{text-decoration:underline;text-underline-offset:5px}
+nav a{display:flex;align-items:center;min-height:48px;font-weight:900;font-size:clamp(20px,3vw,40px);line-height:1.1;letter-spacing:-.02em;text-decoration:none}
+nav a:hover{color:#fff}
+.panel nav,.panel.open h1{display:none}.panel.open nav{display:block}
+.photo{height:calc(100vh - 56px);height:calc(100dvh - 56px)}
+.photo img{width:100%;height:100%;object-fit:cover;object-position:50% 38%}
+main,footer{grid-column:2}
+
+/* one option = one page; the orange panel is only on Home */
+.inner .panel{display:none}.inner main,.inner footer{grid-column:1/-1}
+.band{padding-inline:max(clamp(16px,4vw,64px),calc((100% - 1120px)/2))}
+.band,.photo{scroll-margin-top:56px}
+.band{min-height:calc(100vh - 56px);min-height:calc(100dvh - 56px);display:grid;grid-template-columns:minmax(0,1fr);align-content:center}
+
+/* neon theme for everything below the hero */
+main,footer{font-family:"Geist Mono",ui-monospace,Menlo,monospace}
+html{background:#14110c}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:
+ radial-gradient(45% 60% at 100% 92%,#a3262c 0,#a3262c00 100%),
+ radial-gradient(28% 70% at 47% 4%,#6a1f19 0,#6a1f1900 100%),
+ radial-gradient(22% 60% at 0 12%,#5e1c17 0,#5e1c1700 100%),
+ radial-gradient(50% 45% at 52% 100%,#6b2018 0,#6b201800 100%),
+ radial-gradient(34% 70% at 18% 42%,#0a150c 0,#0a150c00 100%),
+ linear-gradient(90deg,#1d1a0e,#2a1a0d 45%,#251d0d 68%,#4a1916)}
+main h2,main h3,footer h2,main .big,.tools ul{font-family:"Zen Dots",Archivo,sans-serif!important;font-weight:400!important;letter-spacing:0!important;color:#fff;line-height:1.3!important}
+main h2,footer h2{font-size:clamp(25px,3.5vw,44px)}
+
+/* glass cards */
+.about,.tale,.path li,.row,.line,.areas li,.tools>div,#play>.two,#read>.two{background:var(--glass);border:1px solid;border-color:var(--edge) #ffffff2e #ffffff2e var(--edge);border-radius:clamp(24px,3vw,40px)}
+.about,.tale,#play>.two,#read>.two{padding:clamp(22px,4vw,52px)}
+.path li,.areas li,.tools>div{position:relative;padding:26px 22px}
+.path li::after,.areas li::after,.tools>div::after{content:"+";position:absolute;top:16px;right:20px;color:#ffffff8c}
+.path p,.tools p{font-size:14px;padding-right:16px}.path p::before,.tools p::before{content:"[ ";color:#ffffff8c}.path p::after,.tools p::after{content:" ]";color:#ffffff8c}
+
+/* outlined page name on the side */
+.band{position:relative}
+.band::before{content:attr(data-name);display:none;position:absolute;top:52px;left:max(18px,calc((100% - 1290px)/2));writing-mode:vertical-rl;rotate:180deg;font:400 clamp(56px,6.4vw,84px)/1 "Zen Dots",sans-serif;color:transparent;-webkit-text-stroke:1.4px #fff}
+
+/* sections */
+main{container-type:inline-size}
+.band{padding:clamp(52px,7vw,96px) clamp(16px,4vw,64px)}
+.two{display:grid;gap:28px clamp(24px,4vw,56px);align-items:center}
+.stack>*+*{margin-top:18px}
+.hi{font-size:18px;line-height:1.6}
+.me{margin:0}.me img{width:100%;max-width:300px;border:1px solid var(--edge);border-radius:28px;box-shadow:var(--glow)}
+#trek{padding-bottom:0}
+.bn{display:inline-block;font:700 17px/1.5 "Hind Siliguri",sans-serif;margin-bottom:18px;padding:5px 14px;border:1px solid var(--edge);border-radius:12px;color:#fff}
+.trip+.bn{margin-top:clamp(64px,8vw,104px)}.trip{margin:32px 0 0;display:grid;gap:28px}.row{overflow:hidden}
+.row{display:grid;align-items:center}
+.shots{display:grid;grid-template-columns:minmax(0,1fr);gap:28px;margin-top:32px}
+.shot{overflow:hidden;margin:0;background:var(--glass);border:1px solid;border-color:var(--edge) #ffffff2e #ffffff2e var(--edge);border-radius:clamp(24px,3vw,40px)}
+.shot button{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in}.shot button:focus-visible{outline-offset:-5px}
+.shot img,.shot video{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;background:#000;transition:opacity .25s}.shot button:hover img{opacity:.82}
+.shot.full img{aspect-ratio:4/3}.shot.full video{aspect-ratio:16/9}.shot.cover img{aspect-ratio:4/5;object-position:50% 80%}.shot.side .say{font-size:clamp(18px,2vw,24px)}
+.shot>.say,p.shot{padding:clamp(20px,3vw,34px)}.shot>.say .big{font-size:clamp(24px,2.7vw,34px);white-space:normal;line-height:1.25!important}.shot.full .big{font-size:clamp(26px,3.6vw,46px)}p.shot .big{font-size:clamp(44px,5.4vw,72px)}
+.day{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 24px;margin-top:clamp(64px,8vw,104px);padding-bottom:18px;border-bottom:1px solid var(--edge)}
+.day{scroll-margin-top:80px}.days button{min-height:46px;padding:0 24px;font:600 16px "Geist Mono",monospace;color:#fff;background:var(--glass);border:1px solid var(--edge);border-radius:16px;cursor:pointer}.days button:hover{background:#fff;color:var(--night)}
+.day h3{font-size:clamp(34px,5.4vw,68px)}.day p{font-size:18px;max-width:none}.day p:last-child{flex-basis:100%;color:#ffffffc7}
+a.shot{color:#fff;text-decoration:none}a.shot>.say{display:block;color:#ffffffd9}a.shot .big{color:#fff}a.shot:hover img{opacity:.82}a.shot:hover .big{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
+#tours .shot img{aspect-ratio:4/3;object-position:50% 78%}.shot img[src*="nodalia"]{object-position:50% 72%}
+#trips article{scroll-margin-top:60vh}.shot.cad img{height:auto;aspect-ratio:1040/650!important;background:#212830}#trek{align-content:start}.links.pick{margin:0 0 clamp(32px,4vw,48px)}.links.pick.last{margin:clamp(40px,5vw,64px) 0 0}.links.pick [aria-current]{background:#fff;color:var(--night)}#tours .hi{margin-top:10px}
+@media(max-width:699px){.links.pick:not(.last){flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:calc(-1*clamp(16px,4vw,64px));padding-inline:clamp(16px,4vw,64px)}.links.pick a{flex:none;padding:11px 18px}}
+.path{list-style:none;margin:24px 0 0;padding:0;display:grid;gap:24px}
+.path h3{font-size:18px;margin-top:10px}
+.tale{margin-top:24px}
+.kit{margin:0}.kit figcaption{max-width:480px;margin:16px auto 0;font-size:18px;line-height:1.4}.kit img{width:100%;max-width:480px;aspect-ratio:4/5;object-fit:cover;object-position:50% 25%;margin-inline:auto;border:1px solid var(--edge);border-radius:28px}
+.row.pitch svg{padding:24px}
+.row button{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in}
+.row img{width:100%;aspect-ratio:4/3;object-fit:cover;transition:opacity .25s}
+.row button:hover img{opacity:.82}.row button:focus-visible{outline-offset:-5px}
+.row.lead img{aspect-ratio:1;object-position:50% 80%}
+.say{padding:clamp(28px,4vw,56px) clamp(16px,4vw,64px) clamp(40px,5vw,64px);font-size:clamp(17px,1.7vw,20px);line-height:1.6}
+.say .big{display:block;white-space:nowrap;font-size:clamp(44px,5.4vw,72px);color:var(--hot);margin-bottom:8px}
+dialog{border:0;padding:0;background:none;color:#fff;max-width:94vw;max-height:94vh}
+dialog::backdrop{background:#000000ee}
+dialog img{max-width:94vw;max-height:76vh;margin:auto}
+dialog p{margin:12px auto;text-align:center}
+dialog div{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+dialog button{min-height:44px;padding:6px 20px;border:0;background:var(--or);color:#000;font:600 16px Archivo,sans-serif;cursor:pointer}
+#ipe .two{align-items:start}
+.line{padding:clamp(20px,3vw,32px)}
+.line,.areas{width:100%}
+.areas{list-style:none;font-size:15px;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:28px}
+.areas h3{font-size:17px;margin-bottom:8px}
+.line h3{font-size:21px}.how{margin:10px 0 12px}
+.st{padding:14px 0;border-bottom:1px solid #ffffff40}
+.st label{display:flex;justify-content:space-between;gap:12px;font-weight:600}
+.st.slow label{color:var(--alert)}
+input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--ink);cursor:pointer}
+.st.slow input{accent-color:var(--alert)}
+.pile{display:flex;flex-wrap:wrap;gap:3px}.pile svg{width:19px;height:19px;fill:var(--alert)}
+.out{display:flex;align-items:center;gap:18px;margin-top:20px}.out .big{font-size:54px;flex:none}
+.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:28px;margin-top:40px}
+.tools ul{list-style:none;margin:10px 0 0;padding:0;font-weight:900;font-size:clamp(28px,3.2vw,40px);line-height:1.15;letter-spacing:-.02em}
+.tools ul{font-size:clamp(17px,1.9vw,24px)!important;line-height:1.6!important}.tools .now{color:var(--hot)}
+#play svg,#read svg{width:100%;height:auto;display:block}
+
+.links{display:flex;flex-wrap:wrap;gap:10px;margin:28px 0 0;padding:0;list-style:none}
+.links a,.links span{display:block;padding:12px 24px;font-weight:600;text-decoration:none;color:#fff;background:var(--glass);border:1px solid var(--edge);border-radius:16px;box-shadow:var(--glow)}
+.links a:hover{background:var(--hot);color:var(--night)}
+.end{margin-top:52px;font-size:15px}
+@container(min-width:560px){.shots{grid-template-columns:repeat(2,minmax(0,1fr))}.shot.full,.shot.side{grid-column:1/-1}.shot.full img{aspect-ratio:16/10}.shot.cover img{aspect-ratio:4/3;object-position:50% 92%}.shot.side{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center}}
+@container(min-width:660px){.path{grid-template-columns:repeat(3,minmax(0,1fr))}.row.lead img{aspect-ratio:16/10;object-position:50% 88%}.me img{max-width:380px}.row:not(.lead){grid-template-columns:repeat(2,minmax(0,1fr))}.row:not(.lead) .say{padding-block:24px}.row.flip button,.row.flip svg{order:2}.two{grid-template-columns:repeat(2,minmax(0,1fr))}.about{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}.two:not(.about)>h2,.two:not(.about) .stack h2{font-size:clamp(23px,2.7vw,34px)}}
+
+@media(min-width:700px){.band::before{display:block}.band{padding-left:max(clamp(108px,12vw,170px),calc((100% - 1060px)/2 + 60px))!important}}
+@media(max-width:699px){
+ .panel{grid-row:1;position:static;height:calc(100svh - 56px)}.photo{height:calc(100svh - 56px)}
+ h1{font-size:min(27vw,15svh)}
+ .panel nav{padding:0 8px}.panel nav a{font-size:min(4.1vw,24px)}
+ .photo img{object-position:46% 50%}
+ main,footer{grid-column:1/-1}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+/* Home: the two projects under the hero */
+body:not(.inner) .panel{grid-row:1;position:static}body:not(.inner) main{grid-column:1/-1}
+#work{min-height:0;padding-block:clamp(48px,7vw,84px)}
+.picks>div{padding:0!important;overflow:hidden}.picks img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}.picks>div>div{padding:clamp(20px,3vw,32px)}
+.why{margin-top:14px}.note{font-size:14px;color:#ffffffb8}
+/* hero panel in the theme colours */
+.panel{background:radial-gradient(90% 45% at 100% 100%,#b3282f 0,#b3282f00 100%),radial-gradient(80% 40% at 0 0,#7d231c 0,#7d231c00 100%),radial-gradient(70% 45% at 20% 62%,#0a150c 0,#0a150c00 100%),#33150f;color:#fff}
+.panel h1,.panel button,.panel nav a{color:#fff}
+.panel nav a:hover{color:var(--alert)}
+.bookcard{display:grid;gap:24px clamp(24px,4vw,52px);align-items:center;margin-top:28px;padding:clamp(22px,4vw,44px);background:var(--glass);border:1px solid;border-color:var(--edge) #ffffff2e #ffffff2e var(--edge);border-radius:clamp(24px,3vw,40px)}
+.bookcard img{width:210px;border-radius:10px;justify-self:center}#read .areas svg{margin:14px 0 6px}#read .areas{grid-template-columns:minmax(0,1fr)}
+@media(min-width:600px){#read .areas{grid-template-columns:repeat(2,minmax(0,1fr))}#read .areas li:first-child{grid-row:1/3}}
+.tag{font-size:14px}.tag::before{content:"[ ";color:#ffffff8c}.tag::after{content:" ]";color:#ffffff8c}
+.book{font-size:clamp(20px,2.2vw,28px);margin-top:10px}.book span{display:block;font:700 clamp(32px,4vw,48px)/1.4 "Hind Siliguri",sans-serif}
+.habits{display:grid;gap:24px;margin-top:24px}
+.habits>div{padding:clamp(22px,3vw,34px);background:var(--glass);border:1px solid;border-color:var(--edge) #ffffff2e #ffffff2e var(--edge);border-radius:clamp(24px,3vw,40px)}
+.habits .wide{padding:0;overflow:hidden;position:relative}.wide img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}.wide>div{padding:clamp(22px,4vw,44px)}
+.habits h3{font-size:clamp(18px,2vw,24px);margin:12px 0 8px}.habits .wide h3{font-size:clamp(21px,2.6vw,32px)}.habits .wide p:last-child{font-size:18px}
+@media(min-width:600px){.habits{grid-template-columns:1fr 1fr}.habits .wide{grid-column:1/-1;--pic:50%;min-height:300px;display:flex;align-items:center}.wide img{position:absolute;top:0;left:0;width:var(--pic);height:100%;aspect-ratio:auto}.wide>div{margin-left:var(--pic);width:calc(100% - var(--pic))}}
+@media(max-width:599px){.game img{aspect-ratio:16/9}}.play{display:inline-flex;align-items:center;min-height:48px;margin-top:20px;padding:0 26px;border-radius:14px;background:#fff;color:#14110c;font-weight:600;text-decoration:none}.play:hover{background:var(--alert)}
+@media(min-width:1000px){.habits .game{--pic:60%;min-height:372px}.habits .wide:not(.game){min-height:397px}}
+.hint{margin-top:10px;max-width:60ch}.three .tag{margin:0}@media(min-width:600px){.three>div{display:flex;flex-direction:column}.three>div>div{flex:1;display:flex;flex-direction:column;align-items:flex-start}.three .play{margin-top:auto}.three>div>div>p:not(.tag){margin-bottom:20px}}
+.by{margin-top:6px}.mine{margin-top:18px;font-size:18px;line-height:1.6}.ideas{margin-top:48px;font-size:clamp(18px,2vw,24px)}
+@media(min-width:700px){.bookcard{grid-template-columns:minmax(0,2fr) minmax(0,3fr)}}
+</style></head><body>
+
+<nav class="opts" id="opts" aria-label="Sections"></nav>
+<header class="panel" id="panel">
+ <h1>NASIF<span class="hide"> Ahammed Chy</span></h1>
+ <nav id="menu" aria-label="Main"></nav>
+ <button id="toggle" aria-expanded="false" aria-controls="menu">menu</button>
+</header>
+<div class="photo" id="hero"><img src="images/boat.webp" srcset="images/boat-s.webp 800w, images/boat.webp 1200w" sizes="(min-width:700px) 66vw, 70vw" fetchpriority="high" style="background:url(data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAABQBACdASoQABYAPzmGuVOvKSWisAgB4CcJZgC/OCKt/FtUDtINlcNiGhIAAP7jAagN8fBHmEel8xlrqNB4A8X+FozIG1KTpAViGCy/MCMVx61iIAA=) center/cover" alt="Nasif standing in a wooden boat on a green river, looking towards forested hills"></div>
+<main>
+<section class="band" id="work">
+ <h2>Things I made with AI</h2>
+ <div class="habits picks">
+  <div><img src="images/operation-nasif.webp" srcset="images/operation-nasif-s.webp 800w, images/operation-nasif.webp 924w" sizes="(min-width:700px) 50vw, 62vw" loading="lazy" style="background:url(data:image/webp;base64,UklGRkoAAABXRUJQVlA4ID4AAADQAQCdASoQAAoABUB8JagCdACnFKWNYADNk3QAJL0U5AT3WrRfwYUq0DGBNMJiy01h9nEoAHEy7IKFRLgAAA==) center/cover" alt="Operation Nasif gameplay on a harbor street"><div><p class="tag">3D shooter game</p><h3>Operation Nasif</h3><a class="play" href="https://claude.ai/artifact/YaoSq6wNbQrDE8ijGPEw6a">Play the game</a></div></div>
+  <div><img src="images/ibn-firnas.webp" srcset="images/ibn-firnas-s.webp 800w, images/ibn-firnas.webp 1120w" sizes="(min-width:700px) 50vw, 62vw" loading="lazy" style="background:url(data:image/webp;base64,UklGRjgAAABXRUJQVlA4ICwAAADQAQCdASoQAAoABUB8JYgCdAD0CAMPgADpGUyVvaEvowDKkcXCaoE30LAAAA==) center/cover" alt="Feathered wings gliding over old Córdoba, from the film"><div><p class="tag">3D film, 4 minutes</p><h3>The Wings of Ibn Firnas</h3><a class="play" href="https://claude.ai/artifact/VYzmC7bWtf93NihPHzDyVg">Watch the film</a></div></div>
+ </div>
+</section>
+<section class="band" id="about" data-name="Myself">
+ <div class="two about">
+  <div class="stack"><h2>Nasif Ahammed Chy</h2><p class="hi">I study Industrial and Production Engineering at BUET, currently Level 2, Term 2. Off campus I walk up mountains, take photos and play football on the left wing.</p></div>
+  <figure class="me"><img src="images/nasif.webp" loading="lazy" style="background:url(data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAADwAQCdASoQABAABUB8JbACdADRqg8BGKAA/VKNNUtNIbCWFGzzCjxEKUQsE2vKh+f7Se7mvtI58hCBH0UcDCHWXKrLG4vJELx1Rk8WqwAAAA==) center/cover" alt="Nasif smiling, wearing glasses and a dark grey panjabi"></figure>
+ </div>
+ <ol class="path">
+  <li><p>School</p><h3>BGC Academy School and College</h3></li>
+  <li><p>HSC</p><h3>Patiya Government College</h3></li>
+  <li><p>Now</p><h3>IPE, BUET</h3></li>
+ </ol>
+ <div class="two tale">
+  <h2>Why IPE?</h2>
+  <div class="stack"><p>Honestly, I didn’t have one fixed dream job, and I still don’t. IPE felt right because it isn’t only about machines. It brings engineering, people, management and data together.</p><p>That keeps many doors open while I find out what I’m best at.</p></div>
+ </div>
+</section>
+<section class="band" id="trek" data-name="Travel"><div id="trips"></div></section>
+
+<section class="band" id="ipe" data-name="IPE">
+ <div class="two">
+  <div class="stack">
+   <h2>My department: IPE</h2>
+   <p>I’m in Industrial and Production Engineering (IPE) at BUET. It is about making whole systems work better: people, machines, materials and time together.</p>
+   <p>Here is one of its core ideas. A small factory makes football jerseys in three steps. Each step takes a few minutes per jersey.</p>
+   <p><strong>The slowest step decides the output.</strong> Speeding up any other step won’t get more jerseys out of the door. That slow step is called the bottleneck.</p>
+  </div>
+  <div class="line">
+   <h3>Try it: find the bottleneck</h3>
+   <p class="how">Drag a slider to make a step faster or slower. Orange shirts are jerseys stuck waiting.</p>
+   <div id="stations"></div>
+   <div class="out" aria-live="polite"><span class="big" id="rate"></span><p id="say"></p></div>
+  </div>
+ </div>
+ <ul class="areas">
+  <li><h3>Manufacturing</h3>Turning raw material into products, with the right machines and process.</li>
+  <li><h3>Supply chain</h3>Getting the right things to the right place at the right time.</li>
+  <li><h3>Quality</h3>Finding out why defects happen, and stopping them.</li>
+  <li><h3>Operations research</h3>Using maths to find the best decision.</li>
+  <li><h3>Ergonomics</h3>Designing work that is safe and comfortable for people.</li>
+  <li><h3>Management</h3>Planning people, time and cost together.</li>
+ </ul>
+</section>
+
+<section class="band" id="skills" data-name="Skills">
+ <div class="two"><h2>Tools I work with</h2>
+ <p>I haven’t decided on a career path yet. For now I’m building a wide base: design software, programming and AI.</p></div>
+ <div class="tools">
+  <div><p>Design and code</p><ul><li>AutoCAD</li><li>SolidWorks</li><li>C</li></ul></div>
+  <div><p>Moderate experience</p><ul><li>AI</li></ul></div>
+  <div class="now"><p>Learning right now</p><ul><li>Python</li></ul></div>
+ </div>
+ <h3 class="ideas">My CAD work</h3>
+ <!-- EDIT HERE: one <div class="shot full cad"> block per drawing -->
+ <div class="shots">
+  <div class="shot full cad"><img src="images/cad-plate.webp" loading="lazy" width="1040" height="650" alt="AutoCAD drawing of a flat part with a round body, two holes, a slot in the middle and a rounded arm, with sizes marked"><p class="say"><span class="big">Drawn in AutoCAD</span>A part I drew in 2D. It has a curved body, two round holes, a slot in the middle and an arm with a rounded end, with the sizes marked on the drawing.</p></div>
+ </div>
+ <h3 class="ideas">Made with AI</h3>
+ <div class="habits">
+  <div class="wide game"><img src="images/operation-nasif.webp" srcset="images/operation-nasif-s.webp 800w, images/operation-nasif.webp 924w" sizes="(min-width:700px) 50vw, 62vw" loading="lazy" style="background:url(data:image/webp;base64,UklGRkoAAABXRUJQVlA4ID4AAADQAQCdASoQAAoABUB8JagCdACnFKWNYADNk3QAJL0U5AT3WrRfwYUq0DGBNMJiy01h9nEoAHEy7IKFRLgAAA==) center/cover" alt="Operation Nasif gameplay: a rifle view down a harbor street with containers, warehouses and an enemy soldier"><div><p class="tag">3D shooter game</p><h3>Operation Nasif</h3><p>A first-person shooter on a harbor at dusk. Get past 32 enemies and reach the green flare. It runs in the browser, on a computer or a touch screen.</p><a class="play" href="https://claude.ai/artifact/YaoSq6wNbQrDE8ijGPEw6a">Play the game</a></div></div>
+  <div class="wide game"><img src="images/ibn-firnas.webp" srcset="images/ibn-firnas-s.webp 800w, images/ibn-firnas.webp 1120w" sizes="(min-width:700px) 50vw, 62vw" loading="lazy" style="background:url(data:image/webp;base64,UklGRjgAAABXRUJQVlA4ICwAAADQAQCdASoQAAoABUB8JYgCdAD0CAMPgADpGUyVvaEvowDKkcXCaoE30LAAAA==) center/cover" alt="A scene from the film: feathered wings gliding over the tiled roofs of old Córdoba"><div><p class="tag">3D film, 4 minutes</p><h3>The Wings of Ibn Firnas</h3><p>The story of Abbas ibn Firnas, who is said to have built wings of feathers in 9th-century Córdoba and tried to fly. You can also explore the city yourself.</p><p class="why">Many people know the Wright brothers, but far fewer know that a man in Córdoba tried to fly about a thousand years before them. I wanted to tell his story.</p><a class="play" href="https://claude.ai/artifact/VYzmC7bWtf93NihPHzDyVg">Watch the film</a></div></div>
+  <div class="wide game"><img src="images/house-world.webp" srcset="images/house-world-s.webp 800w, images/house-world.webp 1180w" sizes="(min-width:700px) 50vw, 62vw" loading="lazy" style="background:url(data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAADwAQCdASoQAAoABUB8JbACdAEKgvyhb6wA/u/RNIEcrM8Db6NWPP7S8URwaqukBVB8c6r85UtuLzR+x/kDKAAA) center/cover" alt="One picture split in two: a crayon drawing of a house and sun on the left, the same house in 3D with a tree and a family on the right"><div><p class="tag">3D world</p><h3>A house, a tree and the sun</h3><p>It starts as a child’s crayon drawing, then comes alive in 3D. Drag the sun to change the time of day, tap the tree to change the season, or pull back until home is a tiny planet.</p><a class="play" href="https://claude.ai/artifact/KssV4ES3B7BAxGCJkppxgj" target="_blank" rel="noopener">Open the drawing</a></div></div>
+  <div class="wide game"><img src="images/money-app.webp" srcset="images/money-app-s.webp 800w, images/money-app.webp 1120w" sizes="(min-width:700px) 50vw, 62vw" loading="lazy" style="background:url(data:image/webp;base64,UklGRjQAAABXRUJQVlA4ICgAAADQAQCdASoQAAoABUB8JYwC7AEO+oTcoAD+689eX5+z4q8lCm+KIAAA) center/cover" alt="Three screens of the money app: day by day costs, money left this month, and spending by category"><div><p class="tag">App for myself</p><h3>My monthly money</h3><p>I made this to track my own spending. I put in my money for the month and my dining fee, add each cost, and it shows what is left and how much I can spend a day.</p><p class="why note">My own copy is private. The numbers in the picture are samples.</p></div></div>
+ </div>
+ <h3 class="ideas">Controlled by hand</h3>
+ <p class="hint">These use the front camera to follow your hand. Allow the camera, then try them.</p>
+ <div class="habits picks three">
+  <div><img src="images/doctor-strange.webp" srcset="images/doctor-strange-s.webp 800w, images/doctor-strange.webp 1160w" sizes="(min-width:700px) 50vw, 62vw" loading="lazy" style="background:url(data:image/webp;base64,UklGRkgAAABXRUJQVlA4IDwAAADQAQCdASoQAAgABUB8JZgCdADHYJ2PoAD+70sW52GUu/nVZugFSybd6TCUuW536qM/7i0eQkqi7q96gAA=) center/cover" alt="A spinning gold magic ring with sparks"><div><p class="tag">Camera effect</p><h3>Doctor Strange ring</h3><p>Draw a big circle in the air and a gold ring lights up on your palm. It turns with your wrist.</p><a class="play" href="https://claude.ai/artifact/5F2sqwyHeyFQTMV7x7BQ5M" target="_blank" rel="noopener">Open Handcast</a></div></div>
+  <div><img src="images/gesture-game.webp" srcset="images/gesture-game-s.webp 800w, images/gesture-game.webp 1200w" sizes="(min-width:700px) 50vw, 62vw" loading="lazy" style="background:url(data:image/webp;base64,UklGRkIAAABXRUJQVlA4IDYAAADwAQCdASoQAAoABUB8JbACdAEO9F4ikGAA/sVAIJ7EBk1jQ/NUaMNkHlWMAyDtVI61JlwhAAA=) center/cover" alt="A hand drawn in white lines pulls back a slingshot, aiming at two green Gloops on a wooden hut"><div><p class="tag">Hand game</p><h3>Gesture Game</h3><p>My take on Angry Birds, played in the air. Pinch the ball, pull back, and open your fingers to fire. It has eight levels.</p><a class="play" href="https://claude.ai/artifact/JUApe7awCqjxr6wPc9xdqc" target="_blank" rel="noopener">Play the game</a></div></div>
+ </div>
+</section>
+
+<section class="band" id="play" data-name="Football">
+ <div class="two">
+  <div class="stack"><h2>Captain on the left wing</h2><p class="hi">Football is my game and left wing is my position. I’m good at it, and I love to play.</p><p class="hi">I was captain of Batch 24 in the Suhrawardy Hall batch futsal tournament.</p></div>
+  <figure class="kit"><img src="images/futsal-me.webp" srcset="images/futsal-me-s.webp 800w, images/futsal-me.webp 1000w" sizes="(min-width:700px) 50vw, 62vw" loading="lazy" style="background:url(data:image/webp;base64,UklGRmIAAABXRUJQVlA4IFYAAADwAwCdASoQABgAPzmEuVOvKKWisAgB4CcJYwDE2CHRyUjNhKYy+RwAAP7r2HA1E7EVeYOSHHy49kM4CaVT74lF+aCSW2Th9s2zB6uFL8lX6EMyjiQAAA==) center/cover" alt="Nasif in a neon yellow bib over a Barcelona jersey, on the pitch at night"><figcaption>Yes, I’m a Real Madrid fan in a Barcelona jersey. Relax, they still have only 5 UCLs.</figcaption></figure>
+ </div>
+ <div class="shots"><div class="shot full"><video style="background:url(data:image/webp;base64,UklGRkYAAABXRUJQVlA4IDoAAADQAQCdASoQAAoABUB8JZgCsAEVKC9GgAD33ydnZx5Vc6thW1gRT9q2aTwqH0Qv1LBaUI2wAao0AAAA) center/cover" src="video/penalty.mp4" data-poster="images/v-penalty.webp" aria-label="Nasif, in black, scoring a penalty on a sunny field while both teams watch" controls muted loop playsinline preload="none"></video><p class="say"><span class="big">Champions</span>My team, Team Industrio, won the IPE 24 futsal tournament. This is my penalty, the shot that made us champions.</p></div>
+  <div class="shot side"><img src="images/trophy.webp" loading="lazy" style="background:url(data:image/webp;base64,UklGRoYAAABXRUJQVlA4IHoAAACwAwCdASoQABQAPzmEuVOvKKWisAgB4CcJZgCdABVATePgeGUyAAD7bz2arzP51HxnIiHh0Ewuzg9tKP1arGY1+t4eehsIlt2E5FV04FgFgzW/yWnrDQDeAuFGirzZrvr5mHuY19Ox3bknsJ+g3qfjpx1Ix5uzASMAAA==) center/cover" alt="Gold trophy with ribbons. Its plate says Futbol Fiesta, Champion, Team Industrio"><p class="say"><span class="big">Futbol Fiesta</span>I was only in Level 1 Term 1. I wasn’t the captain of this team, but I got to take the shot that won it.</p></div></div>
+ <div class="trip">
+  <div class="row lead"><img src="images/futsal-teams.webp" srcset="images/futsal-teams-s.webp 800w, images/futsal-teams.webp 1200w" sizes="(min-width:700px) 50vw, 62vw" loading="lazy" style="background:url(data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAADwAQCdASoQAAwABUB8JagC7AEPCrD+AkAA/rxx8NnH2kLnnC472Sf33oR59/rpIxJ0DzfutVpK1JWWpJ7l4xR44oQAAA==) center/cover" alt="Two futsal teams in orange and yellow bibs facing each other under floodlights before a match"><p class="say">In the hall tournament, one match decided everything. If we beat Batch 23 without a tie-breaker, we would play Batch 22 in the final.</p></div>
+  <div class="row"><img src="images/futsal-play.webp" srcset="images/futsal-play-s.webp 800w, images/futsal-play.webp 1200w" sizes="(min-width:700px) 50vw, 62vw" loading="lazy" style="background:url(data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAACQAQCdASoQAAwABUB8JZgCdABwaMAA/jwFwj1IY1cJdcxoeldkSgIVyCHV0WkOYhtvNXMFOtlm+LqyY9Sx59ZTuPjPiAAA) center/cover" alt="Two players chasing the ball while others watch from the side"><p class="say">We didn’t become champions there. What I remember most is the dedication of my team. Everyone gave everything they had, and we kept fighting for each other until the end.</p></div>
+  <div class="row flip pitch"><svg viewBox="0 0 600 400" role="img" aria-label="Attacking half of a football pitch with the left wing position marked">
+   <defs><clipPath id="p"><rect width="600" height="400" rx="32"/></clipPath></defs>
+   <g clip-path="url(#p)"><path fill="#00000040" d="M0 0h600v400H0z"/><path fill="#ffffff0d" d="M0 0h600v66H0zM0 133h600v67H0zM0 266h600v67H0z"/></g>
+   <g fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M30 400V40h540v360M150 40v132h300V40M230 40v50h140V40M245 172a68 68 0 0 0 110 0"/><path d="M255 40V16h90v24"/><path d="M118 228C124 140 210 84 306 64" stroke="#ffffff" stroke-width="6" stroke-dasharray="4 14" stroke-linecap="round"/></g>
+   <g transform="translate(-190 0)"><ellipse cx="308" cy="312" rx="46" ry="12" fill="#00000080"/>
+   <path d="M272 238l-32 20 13 25 15-7v36h64v-36l15 7 13-25-32-20-13-4c-4 11-26 11-30 0z" fill="#e4502f"/><path d="M310 312h22v-36l15 7 13-25-32-20-13-4c-2 6-6 8-11 9z" fill="#bd3c1f"/>
+   </g><circle cx="326" cy="60" r="13" fill="#ffffff"/><path d="M326 53l7 5-3 8h-8l-3-8z" fill="#000000"/>
+   <text x="190" y="284" fill="#ffffff" font-family="Geist Mono,monospace" font-weight="600" font-size="32">Me, left wing</text>
+  </svg><p class="say">Where you’ll find me when the ball is in play.</p></div>
+ </div>
+ <div class="tools">
+  <div><p>Country I support</p><ul><li>Brazil</li></ul></div>
+  <div><p>Club I support</p><ul><li>Real Madrid</li></ul></div>
+  <div><p>Favourite player</p><ul><li>Neymar</li></ul></div>
+ </div>
+</section>
+
+<section class="band" id="read" data-name="Books">
+ <div class="two">
+  <svg viewBox="0 0 600 300" role="img" aria-label="A pile of books with an open one on top">
+   <ellipse cx="300" cy="284" rx="240" ry="12" fill="#00000080"/>
+   <g><rect x="90" y="230" width="420" height="52" rx="10" fill="#8a2a2c"/><path d="M120 238h384v36H120z" fill="#ffffff"/><path d="M120 250h384M120 262h384" stroke="#c4b4ae" stroke-width="2"/><path d="M90 240q0-10 10-10h30v52h-30q-10 0-10-10z" fill="#8a2a2c"/></g>
+   <g><rect x="130" y="178" width="370" height="52" rx="10" fill="#e4502f"/><path d="M136 186h330v36H136z" fill="#ffffff"/><path d="M136 198h330M136 210h330" stroke="#c4b4ae" stroke-width="2"/><path d="M460 178h30q10 0 10 10v32q0 10-10 10h-30z" fill="#e4502f"/></g>
+   <g><rect x="110" y="134" width="350" height="44" rx="10" fill="#ffa26e"/><path d="M140 141h314v30H140z" fill="#ffffff"/><path d="M140 156h314" stroke="#c4b4ae" stroke-width="2"/><path d="M110 144q0-10 10-10h30v44h-30q-10 0-10-10z" fill="#ffa26e"/></g>
+   <path d="M290 128C250 96 190 96 140 116V32c50-20 110-20 150 12z" fill="#ffffff"/><path d="M290 128c40-32 100-32 150-12V32c-50-20-110-20-150 12z" fill="#e6dcd8"/>
+   <path d="M160 52c40-12 76-10 110 8M160 72c40-12 76-10 110 8M160 92c40-12 76-10 110 8M420 52c-40-12-76-10-110 8M420 72c-40-12-76-10-110 8M420 92c-40-12-76-10-110 8" fill="none" stroke="#9c7f76" stroke-width="4" stroke-linecap="round"/>
+   <path d="M130 116c56-18 116-16 160 14 44-30 104-32 160-14v10c-56-14-116-12-160 12-44-24-104-26-160-12z" fill="#8a2a2c"/>
+  </svg>
+  <div class="stack"><h2>On my shelf</h2><p>I mostly read non-fiction, with a Bangla novel in between. If there’s a book you think I should read next, send it to me.</p></div>
+ </div>
+ <article class="bookcard">
+  <img src="images/opekkha.webp" loading="lazy" style="background:url(data:image/webp;base64,UklGRnoAAABXRUJQVlA4IG4AAADQAwCdASoQABYAPzmGulOvKKWisAgB4CcJZQDImB4TKpx32j0pt7QA/uc6thXLpSN8yI1MKrt4cjyGoD3Jv3yGoxiYKlGrN/8mvo5Jh89yKGes/Wy1vtwhqW5/3W1/oKKpKEimgFViAM+lwwAAAA==) center/cover" alt="Cover of Opekkha by Humayun Ahmed: two painted blue faces in profile">
+  <div><p class="tag">Novel</p><h3 class="book"><span lang="bn">অপেক্ষা</span>Opekkha</h3><p class="by">Humayun Ahmed</p></div>
+ </article>
+ <article class="bookcard">
+  <img src="images/atomic-habits.webp" loading="lazy" style="background:url(data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAAAwAwCdASoQABgAPzmIuVQvKSWjMAgB4CcJSvPgBtoOh5twAP7soHhd5C8eYY9bTCcfieGVDlXAAincxDLAjtA9iDrOp1OYOaGBE0mMi98aIQEbAVwwK1AA) center/cover" alt="Cover of Atomic Habits by James Clear">
+  <div><p class="tag">Non-fiction</p><h3 class="book">Atomic Habits</h3><p class="by">James Clear</p><p class="mine">This book had a big impact on my life. It helped me build habits.</p></div>
+ </article>
+ <h3 class="ideas">How I use it</h3>
+ <div class="habits">
+  <div class="wide"><img src="images/diary.webp" srcset="images/diary-s.webp 800w, images/diary.webp 1160w" sizes="(min-width:700px) 50vw, 62vw" loading="lazy" style="background:url(data:image/webp;base64,UklGRkQAAABXRUJQVlA4IDgAAADQAQCdASoQAAwABUB8JYwCdADXDw+8AAD+unpuvjAR4sfmRLnub6Pnkjv+pMFTf29kq72z7FAAAA==) center/cover" alt="A closed black diary and an orange notebook resting against flowered pillows"><div><p class="tag">Make it easy</p><h3>Journaling before sleep</h3><p>I started journaling recently. My diary always stays beside my pillow, so I write in it before I fall asleep.</p></div></div>
+  <div><p class="tag">Habit I built</p><h3>Exercise</h3><p>A habit I built after reading the book.</p></div>
+  <div><p class="tag">Make it unattractive</p><h3>Things I avoid</h3><p>Fast food, sugar, and scrolling while I work.</p></div>
+ </div>
+ <h3 class="ideas">Three ideas from Atomic Habits</h3>
+ <ul class="areas"><li><h3>1% better</h3><svg viewBox="0 0 320 200" role="img" aria-label="Curve showing that getting 1% better every day for a year makes you about 37 times better"><path d="M20 170H300" stroke="#ffffff5c" stroke-width="1.5"/><path d="M20.0 170.0 L23.8 169.8 L27.7 169.6 L31.5 169.4 L35.3 169.2 L39.2 168.9 L43.0 168.7 L46.8 168.4 L50.7 168.1 L54.5 167.9 L58.4 167.5 L62.2 167.2 L66.0 166.9 L69.9 166.5 L73.7 166.2 L77.5 165.8 L81.4 165.4 L85.2 164.9 L89.0 164.5 L92.9 164.0 L96.7 163.5 L100.5 163.0 L104.4 162.4 L108.2 161.9 L112.1 161.2 L115.9 160.6 L119.7 159.9 L123.6 159.2 L127.4 158.5 L131.2 157.7 L135.1 156.9 L138.9 156.0 L142.7 155.1 L146.6 154.1 L150.4 153.1 L154.2 152.1 L158.1 151.0 L161.9 149.8 L165.8 148.6 L169.6 147.3 L173.4 146.0 L177.3 144.5 L181.1 143.0 L184.9 141.5 L188.8 139.8 L192.6 138.1 L196.4 136.3 L200.3 134.4 L204.1 132.3 L207.9 130.2 L211.8 128.0 L215.6 125.7 L219.5 123.2 L223.3 120.6 L227.1 117.9 L231.0 115.1 L234.8 112.1 L238.6 108.9 L242.5 105.6 L246.3 102.1 L250.1 98.5 L254.0 94.6 L257.8 90.6 L261.6 86.4 L265.5 81.9 L269.3 77.2 L273.2 72.3 L277.0 67.1 L280.8 61.7 L284.7 55.9 L288.5 49.9 L292.3 43.6 L296.2 37.0 L300.0 30.0" fill="none" stroke="#ff9a78" stroke-width="4" stroke-linecap="round"/><circle cx="300" cy="30" r="7" fill="#fff"/><g fill="#fff" font-family="Geist Mono,monospace" font-size="17"><text x="20" y="192">Day 1</text><text x="300" y="192" text-anchor="end">Day 365</text><text x="284" y="35" text-anchor="end">37x better</text></g></svg><p>Get 1% better every day for a year and you end up about 37 times better.</p></li><li><h3>Four laws</h3><p>To build a habit, make it obvious, attractive, easy and satisfying.</p></li><li><h3>Two-minute rule</h3><p>A new habit should take less than two minutes to start.</p></li></ul>
+</section>
+</main>
+
+<footer class="band" id="contact" data-name="Contact">
+ <h2>Say hello</h2>
+ <ul class="links" id="links"></ul>
+ <p class="end">Nasif Ahammed Chy, IPE, BUET. Photos from my own travels.</p>
+</footer>
+
+<dialog id="box" aria-label="Photo viewer"><img alt=""><p></p><div><button data-go="-1">Previous</button><button data-go="1">Next</button><button data-go="0">Close</button></div></dialog>
+
+<script>
+{
+// ---- EDIT HERE: paste your profile links between the quotes ----
+const LINKS = [
+  ["LinkedIn", "https://www.linkedin.com/in/nasif-ahammed-chy-rafi-a47228410"],
+  ["Facebook", "https://www.facebook.com/nasif.rafi.9"],
+  ["Instagram", "https://www.instagram.com/_nasifverse"],
+];
+// ---- EDIT HERE: my tours. Each { ... } block is one tour. Add a block and its card appears on the Travel page by itself. ----
+//   key: short name for the link, small letters only (the tour opens at #tour-key)
+//   name, when, photo: what the card on the Travel page shows
+//   cards: the story. days: only for a longer story told day by day.
+// Each story card is: size, file, description, big text (or ""), your words.
+//   size: "" = half width, "full" = full width, "side" = picture beside the words.
+//   file: a photo in the images folder, or "video/name" for a video in the video folder (its still picture is images/v-name.webp).
+const TOURS = [
+ {
+  key: "bandarban",
+  name: "Amiakhum & Velakhum",
+  when: "Bandarban, November 2026",
+  photo: "river",
+  title: "Three days in the hills of Bandarban",
+  bangla: "নাফাখুম, আমিয়াখুম ও ভেলাখুম",
+  cards: [["full cover", "river", "Bamboo rafts on the green river at Velakhum, between rock walls", "", "We left Dhaka on the night of 25 November 2026. By the next morning we were going through Chakaria and Alikadam, on the way to Thanchi."]],
+  facts: [["6–7+", "hours of trekking, every day."], ["2", "days completely out of network."]],
+  days: [
+    { name: "Day 1", date: "26 November", places: "Thanchi, Remakri, Nafakhum, Thuisa Para", cards: [
+      ["", "road", "Nasif with arms spread on an open vehicle, hills and clouds behind", "", "The Alikadam-Thanchi road, one of the highest roads in Bangladesh. You can see Dim Pahar from here."],
+      ["", "video/boat", "Riding a long wooden boat on the Sangu river", "", "At Thanchi we got into a long wooden boat and went along the Sangu river to Remakri."],
+      ["full", "night-stop", "A small bamboo shop lit by one lamp at night, with trekkers resting around it", "", "It got dark by the time we walked from Remakri to Nafakhum. We ate a little and rested here, on the road to the para."],
+      ["", "dog-night", "A fluffy dog sitting under the lamp of the shop at night", "", "This dog sat with us while we rested."],
+      ["", "video/torch", "Walking on a hill path at night by torchlight", "3 h 20 min", "of trekking in the dark. We started at 6 in the evening and reached Thuisa Para at 9:20."],
+      ["", "moon", "A bright moon and stars above dark trees", "", "The moon and the stars above us on the way."],
+      ["", "stars", "A black night sky full of stars", "", "The sky over Thuisa Para that night."],
+    ] },
+    { name: "Day 2", date: "27 November", places: "Debota Pahar, Amiakhum, Satbhaikhum, Velakhum", cards: [
+      ["full", "smoke", "Morning smoke and sunlight over the bamboo houses", "", "Morning in Thuisa Para. We had egg khichuri for breakfast."],
+      ["", "church", "A small bamboo church with a white cross on its door, trees behind", "", "The church in Thuisa Para, made of bamboo."],
+      ["", "video/morning", "Walking out over red soil in the morning sun", "", "At 6 in the morning we set out for Amiakhum."],
+      ["side", "video/debota", "Trekkers sitting down to climb down a steep path, a sunlit hill in front", "Debota Pahar", "The way to Amiakhum goes over this hill. Coming down was so steep that we sat and used our hands."],
+      ["full", "amiakhum", "Amiakhum: a waterfall between layered rocks, running into a green pool", "Amiakhum", "After all that walking, this was waiting for us."],
+      ["", "at-amiakhum", "Nasif from behind with a backpack and a stick, looking at the water of Amiakhum", "", "Standing at the top of Amiakhum."],
+      ["", "gorge", "A boat on green water between walls of layered rock", "", "By boat from Amiakhum towards Satbhaikhum."],
+      ["", "rezbe", "Nasif and Rezbe on the boat, with the boatman behind them", "", "With my friend and roommate Rezbe, who studies Civil Engineering."],
+      ["", "hanging-rock", "Trekkers walking under a huge hanging rock", "", "Part of the way was on foot, under a huge hanging rock."],
+      ["", "video/rocks", "Climbing over big rocks beside a fast river", "", "The trek to Velakhum was dangerous. We climbed over huge rocks, with the river rushing beside us."],
+      ["", "video/raft", "Bamboo rafts on the still green water of Velakhum", "Velakhum", "The most beautiful place I have seen in my life."],
+      ["side", "velakhum-fall", "Nasif and Rezbe in the water under a small waterfall between big rocks", "", "There was nobody else at the Velakhum waterfall. Rezbe and I had it all to ourselves."],
+      ["full", "dinner", "Nasif, on the left in glasses, eating dinner with two others on a bamboo floor in Thuisa Para", "", "Dinner that night in Thuisa Para (<span lang=\"bn\">থুইসা পাড়া</span>). We sat on the bamboo floor and ate pahari chicken, the local hill chicken, with rice. It was fairly spicy and really tasty."],
+    ] },
+    { name: "Day 3", date: "28 November", places: "Jinnah Para, Nafakhum", cards: [
+      ["full", "trekkers", "Walking through Jinnah Para with our backpacks", "Jinnah Para", "We walked through this para on the way back to Nafakhum. It is one of the most beautiful paras I have ever seen in my life."],
+      ["", "rays", "Early sun between the bamboo houses of Jinnah Para", "", "Early sun between the houses."],
+      ["", "frame", "A house being built on stilts, hills behind", "", "A new house going up, with the hills behind it."],
+      ["full", "abhi-da", "Nasif taking a selfie on a red hill path with two others from the group", "", "With our group leader, Abhi da, one of the funny guys on this trip."],
+      ["", "tall-grass", "Nasif on a narrow path in very tall grass", "", "The grass was taller than me."],
+      ["", "bamboo-shop", "Nasif sitting at a bamboo shop with bananas hanging from the roof", "", "Resting at a bamboo shop in Nafakhum."],
+      ["side", "dog-day", "A fluffy brown and white dog lying in the shade", "", "And a dog in Nafakhum, resting like us."],
+      ["full", "group", "The travel group holding a TrekPeak Travellers banner by the river, Nasif on the far right", "", "Rezbe was the only one I knew when we left Dhaka. Everyone else was a stranger, but they were so friendly and humble that we had a great time together. It was a real adventure, and a very good moment for me."],
+    ] },
+  ],
+ },
+ {
+  key: "nodalia",
+  name: "Nodalia sea beach",
+  when: "One sunset by the sea",
+  photo: "nodalia",
+  title: "Sunset at Nodalia sea beach",
+  bangla: "নডালিয়া সমুদ্রসৈকত",
+  cards: [
+    ["side", "nodalia", "Someone standing on a fallen tree by the sea, dark against the evening sky", "", "I visited Nodalia sea beach recently, during my Level 2 Term 1 break. I was there at sunset, when everything on the shore turns into a silhouette."],
+  ],
+ },
+];
+const $ = id => document.getElementById(id);
+
+const PAGES = [["home", "Home"], ["about", "Myself"], ["trek", "Travel story"], ["ipe", "My department"], ["skills", "Skills"], ["play", "Football"], ["read", "Books"], ["contact", "Contact"]];
+document.querySelectorAll("nav").forEach(n => n.innerHTML = PAGES.map(([id, t]) => `<a href="#${id}">${t}</a>`).join(""));
+const menu = open => { $("panel").classList.toggle("open", open); $("toggle").setAttribute("aria-expanded", open); $("toggle").textContent = open ? "close" : "menu"; };
+$("toggle").onclick = () => menu(!$("panel").classList.contains("open"));
+$("menu").onclick = e => { if (e.target.closest("a")) menu(false); };
+document.addEventListener("keydown", e => { if (e.key === "Escape") { menu(false); } });
+
+$("links").innerHTML = LINKS.map(([n, u]) => `<li>${u ? `<a href="${u}">${n}</a>` : `<span>${n}: link coming soon</span>`}</li>`).join("");
+
+// photo sizes for the travel page: width, has a small "-s" copy for phones, tiny blurred preview. A photo not listed here still works.
+const PICS = {
+  "v-boat": [608, 0, "UklGRpAAAABXRUJQVlA4IIQAAAAwBACdASoQABwAPzmEulOvKKWisAgB4CcJbACdMoAJ8zX1s0mJrz5ooIAAy+8D2PNcHKdY0YskfsUc7/5x1Sz+qJ+2EYRVNJfNj8lrB64QixNWqz6idSQGsOf3Zp64kVMP9C7BtCYSYtyL5at4k+wM8N8k536xcruqMJh2pXQRf9YAAAA="],
+  "v-torch": [608, 0, "UklGRkQAAABXRUJQVlA4IDgAAAAwAgCdASoQABwABUB8JaQAAudVVbZaEbQHgAD+8pgxQf/CT//ocZFAAoUyeLYxSdeBeQqtMsAAAA=="],
+  "v-morning": [608, 0, "UklGRngAAABXRUJQVlA4IGwAAADwAwCdASoQABwAPzmEuVOvKKWisAgB4CcJbACdMoACqFJJKMvMqTMAAJzY+qnWWH4mCf+VNaTO7WsLO/Rm5GtIUzDpnhdcRJZHTUdjuSXUJ+y6LLVbLeCv2XB437A7n9Zf2IQcZ2oOjUOgAAA="],
+  "v-debota": [608, 0, "UklGRpAAAABXRUJQVlA4IIQAAAAQBACdASoQABwAPzmEuVOvKKWisAgB4CcJZAC7ABUXRAjt/cJhaWs8sADOF7gd0hSiVwvOcPtImcQK5uljnxHwUuxACYzzySWod4pmCSyQHZFRkFfd7FMrtbc3D+jOQdeC/dhOhK6f9ZMHOyQJ6VmkeheO9hw8j9Suhb8iUxGYGhN6AAA="],
+  "v-raft": [608, 0, "UklGRoYAAABXRUJQVlA4IHoAAADQAwCdASoQABwAPzmEuVOvKKWisAgB4CcJQBfnA6f65lOj62fL3AAA+4WX9Yny3Ibt02c9Mqx5otOluYSjIvP2nXLHycoZX1CUPXbc3yCLBL0hFCt/qe1sTWFn56KubqoSl3hArvW37gSehCQ6y22vl8n9ahPM8kAAAA=="],
+  "v-rocks": [608, 0, "UklGRqIAAABXRUJQVlA4IJYAAABQBACdASoQABwAPzmGuVOvKSWisAgB4CcJZgC/OYyerJx1sW9XtpnXnQiAAP7nLjoKAL/4IKsudqvtmcbOyMT+zLsIqP2uKcotzEHk8BqFzm88Ps34tCnBO4F9vuMSuUTWJ4FHr1Rr6otOLqKB69ZoQo2mpYbe//JvaF8R95c5r4QkHeHkSszZws+6DoLwLFjar4O2AAA="],
+  "abhi-da": [960, 1, "UklGRk4AAABXRUJQVlA4IEIAAAAQAgCdASoQAAwABUB8JbACdAEemuR4TnzAAOH8lTj3R47olzCdmZ6CPGmVDp0wmIHO8sRkkINIpXQ76try/YEYAAA="],
+  "amiakhum": [1200, 1, "UklGRkwAAABXRUJQVlA4IEAAAAAQAgCdASoQAAwABUB8JaAC7AEDsPn5bkGAAMwVGAA7xCN+tU71oastuDnLNkanOGAB3vEePA0cVQbBvHvROAAA"],
+  "at-amiakhum": [1000, 1, "UklGRpAAAABXRUJQVlA4IIQAAADQAwCdASoQABgAPzmEuVOvKKWisAgB4CcJaACsAA07fSz/T+zJzgAA8CRPtgb2PqUN+Gt6qsQuabx+MI1CnXrzBuCmga/j0SGKu3I8eTS4RLTgzMnbU6cHW21K1ombuP8h7grsEr2FezLuzECCr302uPt5XQ9WVGMKHzFTuJKqE1yAAAA="],
+  "bamboo-shop": [1200, 1, "UklGRlwAAABXRUJQVlA4IFAAAADwAQCdASoQAAwABUB8JbACdACTaAI1PMAA3EztGrLm+5QzYmjH+CWjW6H0QuEyC8dgDa/LYtl//Dl4Jf8rsklGhiEResLp42kHv0zwp2ggAA=="],
+  "church": [1200, 1, "UklGRkYAAABXRUJQVlA4IDoAAACwAQCdASoQAAwABUB8JYgCdADRVQAAAMxBcQp3o4kwXkkPCbkJkm18VWEYCf4vXKHIY5PPiKDnxYAA"],
+  "dinner": [1200, 1, "UklGRlIAAABXRUJQVlA4IEYAAABQAgCdASoQAAwABUB8JZgCdAEWoUdz/c8pEgAA/tzjfcGaHceWFDvABeYBjGkEhPH3hVttGkOV4+A36xjLGeYgATMstwAA"],
+  "dog-day": [700, 0, "UklGRmoAAABXRUJQVlA4IF4AAACwAwCdASoQABQAPzmEuVOvKKWisAgB4CcJQBbZA8tEBQcfTE4kAAD44V5F9VZigJUj+bu2FKZiuQm/Q6kQMwN+COUrZtLy/7vxW9XxTzucq5X9O5m82Ea9WPAOTEAA"],
+  "dog-night": [960, 1, "UklGRmoAAABXRUJQVlA4IF4AAAAQBACdASoQABYAPzmGulOvKKWisAgB4CcJZQAAMurhjqOc1E9CX9YPQAD+0Aa4sliR/5gW6IP/DpYyJtDMFukdDr2ykHMo9Bfud10t4ZpYquua6GpX9d/okta4icAA"],
+  "frame": [1200, 1, "UklGRkIAAABXRUJQVlA4IDYAAACwAQCdASoQAAwABUB8JYgCdACUVoYAAPnhR8YZedkM0hT7yvbFk+uA/IEE82I1WDlqokvYAAA="],
+  "gorge": [1200, 1, "UklGRlgAAABXRUJQVlA4IEwAAADQAQCdASoQAAwABUB8JaACw7DJxYLIIAD+PkS58jti+aAV38qKPy7wyya9TRORxRtoPQZG63PJHrFWg8v8H3KBB/XieAz5oDJYAAAA"],
+  "group": [1200, 1, "UklGRkgAAABXRUJQVlA4IDwAAADwAQCdASoQAAwABUB8JbAC7ADIRF5S4IAA+uwf0IXowkz+f5/6eOKUCJAixBeS8tqCEt7yn/Zkm3l9oAA="],
+  "hanging-rock": [1200, 1, "UklGRkwAAABXRUJQVlA4IEAAAAAQAgCdASoQAAwABUB8JaACw7Dp68a1WW9AAPdAYhqlBFX6dBMLjlHeer3FjczWj7MzB8TkBZ5KgWOfd3WiAAAA"],
+  "moon": [960, 1, "UklGRlYAAABXRUJQVlA4IEoAAADQAwCdASoQABYAPzmGuVOvKSWisAgB4CcJZwAAUrlrkj6k92XPhUAA/uWa3rJDli1Ft+dyEDLdrA6u916DrC9YwfySrlJ5QQfAAA=="],
+  "night-stop": [1200, 1, "UklGRkoAAABXRUJQVlA4ID4AAAAQAgCdASoQAAwABUB8JYwC7AEKVhpc+6AAAP70Ka9tJmLJrckshzet/5cVTru8+RaUZd4H+MPZSuE8RoAAAA=="],
+  "nodalia": [574, 0, "UklGRmoAAABXRUJQVlA4IF4AAADQBACdASoQACQAPzWEtlOvKKUitVgIAeAmiWcAzjhBPf69MA7K8xjW87dfa+X4wAD9HCvhee7nR2I96AKnh4UbJHAeL6eWILAXXObpdQb4dDETS/4LGI4UFjSiAAAA"],
+  "rays": [1200, 1, "UklGRkoAAABXRUJQVlA4ID4AAADwAQCdASoQAAwABUB8JaACdADbpPmfBwAA/j5BvwIkNX1CfDu8MopuGBU0ZoWNvzU57WLyHH2iyy/2t7fQAA=="],
+  "rezbe": [1100, 1, "UklGRooAAABXRUJQVlA4IH4AAADwAwCdASoQABYAPzmEuVOvKKWisAgB4CcJbAC7ACLaaWRQ9AzPFwsAAPnp89DkjxHorCaEnCKsfkjeFbr5WKI3Vl3OLRXyXxionT1RSjDV614iV/RwwkyujnykNn5A/kME43atT1VUmGlEAAsn4bgdotzYYgDaFPWEMdSgAAA="],
+  "river": [1200, 1, "UklGRnoAAABXRUJQVlA4IG4AAACwAwCdASoQABYAPzmEuVOvKKWisAgB4CcJZgC06AMkRdrlWXGkAAD+rPqseVaau2FZawNMjxItF0w/Ko+w5+CMG8iV8b9cYwE9Z7BMRGIgI5wwmvmKpQhSte2s1JjekvqKkR5t29Sc6cOjmtAAAA=="],
+  "road": [1000, 1, "UklGRo4AAABXRUJQVlA4IIIAAABQBACdASoQABQAPzmEuVOvKKWisAgB4CcJbACdMoADf8Mw+jQf22hkiPKIAM3I6qgrw+9nPt5mjEAvoAfr/wYh3AZ5Ep/3z2OD3GSISKOJZJeeZiwaqNQJE6hxBhruLW06Q5+69H9D8Pb8pEtDu2gqjVdapidCU22Im8UclLWKAAAA"],
+  "smoke": [1200, 1, "UklGRkAAAABXRUJQVlA4IDQAAACQAQCdASoQAAwABUB8JQBOgBsyDwAAx0Jslb6nfEacEHqN33h8fE7juBk6eQVS5I3NSoAA"],
+  "stars": [960, 1, "UklGRjYAAABXRUJQVlA4ICoAAADwAgCdASoQABYAPzmEuVOvKKWisAgB4CcJaQDGfDKUAAD+701u28jAAAA="],
+  "tall-grass": [960, 1, "UklGRngAAABXRUJQVlA4IGwAAADQAwCdASoQABYAPzmEuVOvKKWisAgB4CcJbACsABj+o6vf+Ke09/AA4TGZwKK88h0MKCQpB3R3/4Ohx8eRKWMf7ez+gpp93QkylaV/O9olhGxh+SgV0x1pbm/S6zpvsPKGJ7SyGv9RckAAAAA="],
+  "trekkers": [1200, 1, "UklGRlQAAABXRUJQVlA4IEgAAABQAgCdASoQAAwABUB8JbACdADp+E5zDr+f+AAA/ra6HkG/qz+QQXFDpHYem2sWstiv8MYmjOA9kYfV6Rv/OE+9+fXBJosFQAA="],
+  "velakhum-fall": [1100, 1, "UklGRm4AAABXRUJQVlA4IGIAAACwAwCdASoQABYAPzmEuVOvKKWisAgB4CcJQBfJA2QfeXY7bddqgAD+L20sL9vQmTorlFawcRvSF50ycCkpCuZY+XZTp0wZqSF8I+nlJf8tS/2QcogmBVrWZskpTuQP5QbsAA=="]
+};
+const pic = (f, c, size) => {
+  const [w, small, blur] = PICS[f] || [];
+  return `<img src="images/${f}.webp" alt="${c}" loading="lazy"${small ? ` srcset="images/${f}-s.webp 800w, images/${f}.webp ${w}w" sizes="(min-width:700px) ${size.startsWith("full") ? 80 : 45}vw, 62vw"` : ""}${blur ? ` style="background:url(data:image/webp;base64,${blur}) center/cover"` : ""}>`;
+};
+const card = ([size, f, c, big, x]) => `<div class="shot ${size}">` + (f.startsWith("video/")
+  ? `<video style="background:url(data:image/webp;base64,${PICS["v-" + f.slice(6)]?.[2]}) center/cover" src="${f}.mp4" data-poster="images/v-${f.slice(6)}.webp" aria-label="${c}" controls muted loop playsinline preload="none"></video>`
+  : `<button data-f="${f}" aria-label="Open photo: ${c}">${pic(f, c, size)}</button>`)
+  + `<p class="say">${big ? `<span class="big">${big}</span>` : ""}${x}</p></div>`;
+$("trips").innerHTML = `<div id="tours"><h2>My tours</h2><p class="hi">Choose a tour to read its story.</p><div class="shots">`
+  + TOURS.map(t => `<a class="shot" href="#tour-${t.key}">${pic(t.photo, "", "")}<span class="say"><span class="big">${t.name}</span>${t.when}</span></a>`).join("") + `</div></div>`
+  + TOURS.map(t => `<article id="tour-${t.key}" hidden><div class="links pick"><a href="#trek">All tours</a>${TOURS.map(o => `<a href="#tour-${o.key}"${o === t ? ' aria-current="page"' : ""}>${o.name}</a>`).join("")}</div>`
+    + `<p class="bn" lang="bn">${t.bangla}</p><h2>${t.title}</h2>`
+    + (t.days ? `<div class="links days">${t.days.map((d, i) => `<button data-day="${i}">${d.name}</button>`).join("")}</div>` : "")
+    + `<div class="shots">${t.cards.map(card).join("")}${(t.facts || []).map(([n, x]) => `<p class="shot say"><span class="big">${n}</span>${x}</p>`).join("")}</div>`
+    + (t.days || []).map(d => `<div class="day"><h3>${d.name}</h3><p>${d.date}</p><p>${d.places}</p></div><div class="shots">${d.cards.map(card).join("")}</div>`).join("")
+    + `<div class="links pick last"><a href="#trek">All tours</a></div></article>`).join("");
+// Photos of the open page load ahead, top to bottom, so they are ready before you scroll to them.
+let turn = 0;
+const still = v => new Promise(done => { const i = new Image(); i.onload = i.onerror = () => { v.poster = i.src; done(); }; i.src = v.dataset.poster; });
+const photo = i => new Promise(done => { if (i.complete && i.naturalWidth) return done(); i.addEventListener("load", done, { once: true }); i.addEventListener("error", done, { once: true }); i.loading = "eager"; });
+const loadAhead = id => {
+  const all = e => [...e.querySelectorAll("img, video[data-poster]")];
+  // from Home, also fetch the first three photos of every other page
+  const wanted = id === "home" ? [...all($("hero")), ...all($("work")), ...PAGES.slice(1).flatMap(([p]) => all($(p)).slice(0, 3))] : all($(id));
+  const mine = ++turn, list = wanted.filter(e => !e.poster);
+  const next = async () => { while (mine === turn && list.length) { const e = list.shift(); await (e.tagName === "VIDEO" ? still(e) : photo(e)); } };
+  for (let k = 0; k < 4; k++) next();
+};
+// Videos play without sound while they are on screen, and stop when they leave it. Photos near the screen come first.
+const clips = document.querySelectorAll("main video"), calm = matchMedia("(prefers-reduced-motion:reduce)").matches;
+const photosReady = () => [...document.querySelectorAll("main img")].every(i => { const r = i.getBoundingClientRect(); return !r.height || r.bottom < 0 || r.top > innerHeight * 2 || i.complete; });
+const play = (v, tries = 0) => { if (!v.dataset.on) return; if (tries > 20 || photosReady()) v.play().catch(() => {}); else setTimeout(play, 250, v, tries + 1); };
+const seen = new IntersectionObserver(es => es.forEach(({ target: v, isIntersecting: on }) => { v.dataset.on = on ? 1 : ""; if (!on) v.pause(); else if (!calm) play(v); }), { threshold: .5 });
+clips.forEach(v => {
+  v.muted = true;
+  seen.observe(v);
+  // if a browser cannot stream the file, load it whole once
+  v.addEventListener("error", () => fetch(v.getAttribute("src")).then(r => r.ok ? r.blob() : Promise.reject()).then(b => { v.src = URL.createObjectURL(b); }).catch(() => {}), { once: true });
+});
+const box = $("box"); let at = 0, SHOTS = [];
+const show = i => {
+  at = (i + SHOTS.length) % SHOTS.length;
+  const im = box.querySelector("img"), from = SHOTS[at].querySelector("img");
+  im.src = `images/${SHOTS[at].dataset.f}.webp`; im.alt = from.alt;
+  box.querySelector("p").textContent = from.alt;
+};
+$("trips").onclick = e => {
+  const b = e.target.closest("button"); if (!b) return;
+  const tour = b.closest("article");
+  if (b.dataset.day) return tour.querySelectorAll(".day")[b.dataset.day].scrollIntoView({ behavior: calm ? "auto" : "smooth" });
+  SHOTS = [...tour.querySelectorAll("button[data-f]")];
+  show(SHOTS.indexOf(b)); box.showModal();
+};
+box.onclick = e => { if (e.target === box) return box.close(); const g = e.target.dataset.go; if (g) +g ? show(at + +g) : box.close(); };
+box.onkeydown = e => { if (e.key === "ArrowLeft") show(at - 1); if (e.key === "ArrowRight") show(at + 1); };
+
+const STEPS = ["Cutting", "Stitching", "Packing"];
+const shirt = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3 2 7l2.500 5L7 11v10h10V11l2.500 1L22 7l-6-4c-1 2.500-7 2.500-8 0z"/></svg>';
+// each option opens its own page: only that section is shown
+const route = () => {
+  const hash = location.hash.slice(1), tour = TOURS.find(t => "tour-" + t.key === hash);
+  const id = tour ? "trek" : PAGES.some(p => p[0] === hash) ? hash : "home";
+  $("tours").hidden = !!tour;
+  TOURS.forEach(t => { $("tour-" + t.key).hidden = t !== tour; });
+  PAGES.forEach(([p]) => { $(p === "home" ? "hero" : p).hidden = p !== id; });
+  $("work").hidden = id !== "home";
+  document.body.classList.toggle("inner", id !== "home");
+  menu(false);
+  $("opts").querySelectorAll("a").forEach(a => {
+    const on = a.hash === "#" + id;
+    on ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current");
+    if (on) $("opts").scrollTo({ left: a.offsetLeft - ($("opts").clientWidth - a.offsetWidth) / 2 });
+  });
+  if (tour) { const row = $(hash).querySelector(".pick"), on = row.querySelector("[aria-current]"); row.scrollLeft = on.offsetLeft - row.offsetLeft - (row.clientWidth - on.offsetWidth) / 2; }
+  scrollTo(0, 0);
+  loadAhead(tour ? hash : id === "trek" ? "tours" : id);
+};
+addEventListener("hashchange", route);
+route();
+
+const start = saved => {
+  const mins = saved?.mins || [2, 5, 3];
+  $("stations").innerHTML = STEPS.map((s, i) => `<div class="st"><label for="s${i}"><span>${s}</span><span class="m"></span></label><input type="range" id="s${i}" min="1" max="6" value="${mins[i]}"><div class="pile"></div><span class="w"></span></div>`).join("");
+  const draw = () => {
+    const slow = Math.max(...mins), names = STEPS.filter((_, i) => mins[i] === slow);
+    let flow = Infinity;
+    document.querySelectorAll(".st").forEach((el, i) => {
+      const cap = 60 / mins[i], wait = i ? Math.max(0, flow - cap) : 0;
+      flow = Math.min(flow, cap);
+      el.classList.toggle("slow", mins[i] === slow && names.length < 3);
+      el.querySelector(".m").textContent = `${mins[i]} min per jersey`;
+      el.querySelector(".pile").innerHTML = shirt.repeat(wait);
+      el.querySelector(".w").textContent = i ? (wait ? `${wait} jerseys waiting after one hour` : "No pile here") : "";
+    });
+    $("rate").textContent = 60 / slow;
+    $("say").textContent = "jerseys an hour. " + (names.length === 3 ? "The line is perfectly balanced." : names.length === 2 ? `${names[0]} and ${names[1].toLowerCase()} are the bottleneck.` : `${names[0]} is the bottleneck.`);
+  };
+  $("stations").oninput = e => { mins[+e.target.id[1]] = +e.target.value; draw(); };
+  window.claude?.hot?.snapshot?.(() => ({ mins }));
+  draw();
+};
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start();
+}
+</script>
+</body></html>
