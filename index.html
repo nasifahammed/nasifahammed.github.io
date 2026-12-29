@@ -95,7 +95,7 @@ main{container-type:inline-size}
 .day{scroll-margin-top:80px}.days button{min-height:46px;padding:0 24px;font:600 16px "Geist Mono",monospace;color:#fff;background:var(--glass);border:1px solid var(--edge);border-radius:16px;cursor:pointer}.days button:hover{background:#fff;color:var(--night)}
 .day h3{font-size:clamp(34px,5.4vw,68px)}.day p{font-size:18px;max-width:none}.day p:last-child{flex-basis:100%;color:#ffffffc7}
 a.shot{color:#fff;text-decoration:none}a.shot>.say{display:block;color:#ffffffd9}a.shot .big{color:#fff}a.shot:hover img{opacity:.82}a.shot:hover .big{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
-#tours .shot img{aspect-ratio:4/3;object-position:50% 78%}.shot img[src*="nodalia"]{object-position:50% 72%}
+#tours .shot img{aspect-ratio:4/3;object-position:50% 78%}.shot.full img[src*="mc-jeep"],.shot.full img[src*="mc-dog"]{object-position:50% 40%}.shot img[src*="nodalia"]{object-position:50% 72%}
 #trips article{scroll-margin-top:60vh}.shot.cad img{height:auto;aspect-ratio:1040/650!important;background:#212830}.mail{margin:22px 0 0;font-size:clamp(17px,2.2vw,22px)}.mail a{display:inline-block;padding:8px 0;color:#fff;font-weight:600;text-underline-offset:5px;overflow-wrap:anywhere}/* the big name: letters drop in one after another, then a warm light passes down them now and then */
 .ch,.wd{display:inline-block}
 @media(prefers-reduced-motion:no-preference){
@@ -150,6 +150,7 @@ input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--ink);cursor
 .links a,.links span{display:block;padding:12px 24px;font-weight:600;text-decoration:none;color:#fff;background:var(--glass);border:1px solid var(--edge);border-radius:16px;box-shadow:var(--glow)}
 .links a:hover{background:var(--hot);color:var(--night)}
 .end{margin-top:52px;font-size:15px}
+@container(min-width:860px){#tours .shots{grid-template-columns:repeat(3,minmax(0,1fr))!important}#tours .big{font-size:26px}}
 @container(min-width:560px){.shots{grid-template-columns:repeat(2,minmax(0,1fr))}.shot.full,.shot.side{grid-column:1/-1}.shot.full img{aspect-ratio:16/10}.shot.cover img{aspect-ratio:4/3;object-position:50% 92%}.shot.side{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center}}
 @container(min-width:660px){.path{grid-template-columns:repeat(3,minmax(0,1fr))}.row.lead img{aspect-ratio:16/10;object-position:50% 88%}.me img{max-width:380px}.row:not(.lead){grid-template-columns:repeat(2,minmax(0,1fr))}.row:not(.lead) .say{padding-block:24px}.row.flip button,.row.flip svg{order:2}.two{grid-template-columns:repeat(2,minmax(0,1fr))}.about{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}.two:not(.about)>h2,.two:not(.about) .stack h2{font-size:clamp(23px,2.7vw,34px)}}
 
@@ -414,6 +415,26 @@ const TOURS = [
     ["side", "nodalia", "Someone standing on a fallen tree by the sea, dark against the evening sky", "", "I visited Nodalia sea beach recently, during my Level 2 Term 1 break. I was there at sunset, when everything on the shore turns into a silhouette."],
   ],
  },
+ {
+  key: "meghchura",
+  name: "Meghchura, Alikadam",
+  when: "Above the clouds, November 2025",
+  photo: "mc-sunrise",
+  title: "A morning above the clouds at Meghchura",
+  bangla: "মেঘচূড়া, আলীকদম",
+  cards: [
+    ["full", "mc-jeep", "Five friends smiling in an open jeep on a green hill road", "My first people at BUET", "This was November 2025, in my Level 1 Term 1 break. These friends are the first and the most special people of my BUET life, and they are from Chittagong, my home district, too. Here we are in a chander gari, an open jeep, going from Chakaria to Alikadam. I can’t describe how beautiful that road was."],
+    ["", "mc-night", "Four friends talking under blankets inside a bamboo house at night", "", "That night we sat and talked in our jhum ghar, a bamboo house in the hills. This one will stay in my memory for my whole life."],
+    ["", "mc-wake", "Nasif leaning on a tree on a bamboo deck, with the sun over a sea of clouds", "", "I woke up in the morning and found myself above the clouds. It is one of the best views of my life. All the pressure and low days of my term final were gone in a moment."],
+    ["", "video/mc-door", "A bamboo door opens and shows hills with a sea of clouds below", "The kingdom of clouds", "This is what was waiting outside our door."],
+    ["", "mc-window", "Clouds filling the valley, seen from inside the bamboo house", "", "The beautiful view from our jhum ghar."],
+    ["full", "mc-sunrise", "An orange sunrise over clouds, with a wooden swing in front", "", "The moment the sun came up."],
+    ["side", "mc-arms", "Nasif from behind in a maroon hoodie, arms wide open in front of the clouds", "The luckiest person on earth", "Standing here, that is how I felt. The happiest one too."],
+    ["full", "video/mc-hammock", "Nasif lying in a hammock, dark against the sunrise", "", "While I was swinging in this hammock, I could feel all the stress leaving me."],
+    ["full", "mc-dog", "Five friends with backpacks and a brown and black dog on a forest path", "Our guide", "On the way back, this dog walked with us and brought us all the way down."],
+    ["side", "mc-pose", "Nasif on a bamboo deck at dawn, leaning back with arms out", "Better than Shah Rukh Khan?", "I’m not saying my pose is better than his. I’m just saying I had clouds under my feet."],
+  ],
+ },
 ];
 const $ = id => document.getElementById(id);
 
@@ -432,6 +453,16 @@ $("links").innerHTML = LINKS.map(([n, u]) => `<li>${u ? `<a href="${u}">${n}</a>
 
 // photo sizes for the travel page: width, has a small "-s" copy for phones, tiny blurred preview. A photo not listed here still works.
 const PICS = {
+  "mc-jeep": [1200, 1, "UklGRnAAAABXRUJQVlA4IGQAAABQAgCdASoQAAoAA4BaJQBOgP7A0LM5nGjdmgAA/tqzoF1Lt1J7GT9Sa5XFu2qg4uXVvFoCtC1fyTCcF9/p1wKRjPQMRCKvr3le0/nfQfn2AzY6VDqhZLMbR8n/dAKebcyHAAAA"],
+  "mc-night": [1200, 1, "UklGRnQAAABXRUJQVlA4IGgAAAAQBACdASoQABYAPu1qrU8ppiQiMAgBMB2JZQC06CHfVVGg3lRM5nZJAAD+2SrvU8Ilgus2fwag47ZcK+cGIzKUSyZqfr8bPmRyT6Woi68oQcxA15UHICzfm2pwMaxkv5sLIEadgC5oAA=="],
+  "mc-wake": [1200, 1, "UklGRoAAAABXRUJQVlA4IHQAAAAQBACdASoQABYAPu1iqU2ppaOiMAgBMB2JQBOgBGBvO+VArI49aRfQIAD+JAGqYpKJhBzOyUaQc1W9otOF1uQn196uWCFgx+wkYdCZxyGYOyUxAGn2ZQipsjGyjCwXFpJpX8JQuvStSG8y9SCXPm7zS6nAAA=="],
+  "mc-window": [867, 1, "UklGRpgAAABXRUJQVlA4IIwAAABQBACdASoQABYAPu1iqU2ppaQiMAgBMB2JQBOkBshOl7/14c9bwTKve/fAAP7w361nipZHgsKSdz5eR1GLQ+EroNzKqC2/kdW66A1JSWOKcokGpqbjY4vdtkHF8XqFrFwJ282hDyJhZTdf/Ra2zQdSA/hv0cIW0GmtW5oCBpHd+2ZbAxwwyi6csBYAAA=="],
+  "mc-sunrise": [1200, 1, "UklGRlAAAABXRUJQVlA4IEQAAADwAQCdASoQAAwAA4BaJaACdAELZP1eUcAA/uoxWENrMTPR9uU9oBkBGG+lVSZB0tfVtA9dCYpe1rLC0jotK9UE78AAAA=="],
+  "mc-arms": [1200, 1, "UklGRlgAAABXRUJQVlA4IEwAAACQAwCdASoQABYAPu1iqU2ppaOiMAgBMB2JQBOgA9LE28BluYwAAPHQ2Gd78TneHXc+XeFE+rqQYVamN6WXYRiop7q/fEkg9DpaIAAA"],
+  "mc-dog": [1200, 1, "UklGRmoAAABXRUJQVlA4IF4AAABwAgCdASoQAAoAA4BaJYgCdAYuldYyAW8Hb53gAPj089OAcTAl18ZYgI82e/odSKY29yl7tAgun18FyXq3frIKK6eU/MxHj7JWYNxmUn76IopVmaxSEbHAqOf3OQAA"],
+  "mc-pose": [1200, 1, "UklGRlYAAABXRUJQVlA4IEoAAACQAwCdASoQABYAPu1iqU2ppaOiMAgBMB2JZQCo9B6F3kk5nV4IAPpm3rzG9kuMvYjwSECXf01zBq3Z8lpmMLyAwAOeDw92wFOKAA=="],
+  "v-mc-door": [848, 0, "UklGRn4AAABXRUJQVlA4IHIAAADQAwCdASoQABwAPu1iqU2ppaOiMAgBMB2JQBfJDSdHWRkZLlAKnQAA/v4xFMrKiZmKPiO12bW65UDP2b9V2gaYJKJHRXZNrilSWAYTJtSl6747RonZXK+YJyMXG5CrrziWga+1CQyhnO089XmuzcmQAAA="],
+  "v-mc-hammock": [848, 0, "UklGRnQAAABXRUJQVlA4IGgAAAAwAgCdASoQAAoAA4BaJYwCdAYvrzDfmksVYAD+wF7X2J6sTgZ2l9teVPh9zLYXhYxqWNkx7mx4u7v3qelSv70R/CV1pcG83vsN0DEfmuBv2TPPkiM7IKXn4aOxAI0AHq7xEB4MASAAAA=="],
   "v-boat": [608, 0, "UklGRpAAAABXRUJQVlA4IIQAAAAwBACdASoQABwAPzmEulOvKKWisAgB4CcJbACdMoAJ8zX1s0mJrz5ooIAAy+8D2PNcHKdY0YskfsUc7/5x1Sz+qJ+2EYRVNJfNj8lrB64QixNWqz6idSQGsOf3Zp64kVMP9C7BtCYSYtyL5at4k+wM8N8k536xcruqMJh2pXQRf9YAAAA="],
   "v-torch": [608, 0, "UklGRkQAAABXRUJQVlA4IDgAAAAwAgCdASoQABwABUB8JaQAAudVVbZaEbQHgAD+8pgxQf/CT//ocZFAAoUyeLYxSdeBeQqtMsAAAA=="],
   "v-morning": [608, 0, "UklGRngAAABXRUJQVlA4IGwAAADwAwCdASoQABwAPzmEuVOvKKWisAgB4CcJbACdMoACqFJJKMvMqTMAAJzY+qnWWH4mCf+VNaTO7WsLO/Rm5GtIUzDpnhdcRJZHTUdjuSXUJ+y6LLVbLeCv2XB437A7n9Zf2IQcZ2oOjUOgAAA="],
