@@ -95,8 +95,8 @@ main{container-type:inline-size}
 .day{scroll-margin-top:80px}.days button{min-height:46px;padding:0 24px;font:600 16px "Geist Mono",monospace;color:#fff;background:var(--glass);border:1px solid var(--edge);border-radius:16px;cursor:pointer}.days button:hover{background:#fff;color:var(--night)}
 .day h3{font-size:clamp(34px,5.4vw,68px)}.day p{font-size:18px;max-width:none}.day p:last-child{flex-basis:100%;color:#ffffffc7}
 a.shot{color:#fff;text-decoration:none}a.shot>.say{display:block;color:#ffffffd9}a.shot .big{color:#fff}a.shot:hover img{opacity:.82}a.shot:hover .big{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
-#tours .shot img{aspect-ratio:4/3;object-position:50% 78%}.shot.full img[src*="mc-jeep"],.shot.full img[src*="mc-dog"]{object-position:50% 40%}.shot img[src*="nodalia"]{object-position:50% 72%}
-#trips article{scroll-margin-top:60vh}.shot.plan img{height:auto;aspect-ratio:1!important;background:#212830}@container(min-width:560px){.shot.plan{grid-template-columns:minmax(0,11fr) minmax(0,9fr)!important}.shot.plan img{align-self:stretch;height:100%;object-fit:contain}}.shot.cad img{height:auto;aspect-ratio:1040/650!important;background:#212830}.mail{margin:22px 0 0;font-size:clamp(17px,2.2vw,22px)}.mail a{display:inline-block;padding:8px 0;color:#fff;font-weight:600;text-underline-offset:5px;overflow-wrap:anywhere}/* the big name: letters drop in one after another, then a warm light passes down them now and then */
+:is(#tours,#skillhome) .shot img{aspect-ratio:4/3;object-position:50% 78%}.shot.full img[src*="mc-jeep"],.shot.full img[src*="mc-dog"]{object-position:50% 40%}.shot img[src*="nodalia"]{object-position:50% 72%}
+#trips article,#skills article{scroll-margin-top:60vh}#skills article .ideas{margin-top:0}#skills article .ideas+div{margin-top:28px}#skills #skillhome .hi{margin-top:36px}#skillhome .shot img[src*="cad-medical"]{object-position:50% 45%}.shot.plan img{height:auto;aspect-ratio:1!important;background:#212830}@container(min-width:560px){.shot.plan{grid-template-columns:minmax(0,11fr) minmax(0,9fr)!important}.shot.plan img{align-self:stretch;height:100%;object-fit:contain}}.shot.cad img{height:auto;aspect-ratio:1040/650!important;background:#212830}.mail{margin:22px 0 0;font-size:clamp(17px,2.2vw,22px)}.mail a{display:inline-block;padding:8px 0;color:#fff;font-weight:600;text-underline-offset:5px;overflow-wrap:anywhere}/* the big name: letters drop in one after another, then a warm light passes down them now and then */
 .ch,.wd{display:inline-block}
 @media(prefers-reduced-motion:no-preference){
  #big{cursor:pointer;-webkit-tap-highlight-color:transparent}
@@ -109,7 +109,7 @@ a.shot{color:#fff;text-decoration:none}a.shot>.say{display:block;color:#ffffffd9
 @keyframes glow{0%,24%,100%{color:#fff;text-shadow:0 0 0 #ff6a4d00}10%{color:#ffc2ae;text-shadow:0 0 .28em #ff6a4dcc}}
 @keyframes line{0%,24%,100%{-webkit-text-stroke-color:#fff}10%{-webkit-text-stroke-color:#ff8f73}}
 @keyframes fade{from{opacity:0}}
-#trek{align-content:start}.links.pick{margin:0 0 clamp(32px,4vw,48px)}.links.pick.last{margin:clamp(40px,5vw,64px) 0 0}.links.pick [aria-current]{background:#fff;color:var(--night)}#tours .hi{margin-top:10px}
+#trek{align-content:start}.links.pick{margin:0 0 clamp(32px,4vw,48px)}.links.pick.last{margin:clamp(40px,5vw,64px) 0 0}.links.pick [aria-current]{background:#fff;color:var(--night)}:is(#tours,#skillhome) .hi{margin-top:10px}
 @media(max-width:699px){.links.pick:not(.last){flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:calc(-1*clamp(16px,4vw,64px));padding-inline:clamp(16px,4vw,64px)}.links.pick a{flex:none;padding:11px 18px}}
 .path{list-style:none;margin:24px 0 0;padding:0;display:grid;gap:24px}
 .path h3{font-size:18px;margin-top:10px}.path li{display:flex;flex-direction:column}.path strong{margin-top:auto;padding-top:16px;font-size:clamp(17px,1.6vw,20px);color:#ff9a78}.path strong span{font-size:.8em;font-weight:400;color:#ffffffd9}
@@ -150,7 +150,7 @@ input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--ink);cursor
 .links a,.links span{display:block;padding:12px 24px;font-weight:600;text-decoration:none;color:#fff;background:var(--glass);border:1px solid var(--edge);border-radius:16px;box-shadow:var(--glow)}
 .links a:hover{background:var(--hot);color:var(--night)}
 .end{margin-top:52px;font-size:15px}
-@container(min-width:860px){#tours .shots{grid-template-columns:repeat(3,minmax(0,1fr))!important}#tours .big{font-size:26px}}
+@container(min-width:860px){:is(#tours,#skillhome) .shots{grid-template-columns:repeat(3,minmax(0,1fr))!important}:is(#tours,#skillhome) .big{font-size:26px}}
 @container(min-width:560px){.shots{grid-template-columns:repeat(2,minmax(0,1fr))}.shot.full,.shot.side{grid-column:1/-1}.shot.full img{aspect-ratio:16/10}.shot.cover img{aspect-ratio:4/3;object-position:50% 92%}.shot.side{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center}}
 @container(min-width:660px){.path{grid-template-columns:repeat(3,minmax(0,1fr))}.row.lead img{aspect-ratio:16/10;object-position:50% 88%}.me img{max-width:380px}.row:not(.lead){grid-template-columns:repeat(2,minmax(0,1fr))}.row:not(.lead) .say{padding-block:24px}.row.flip button,.row.flip svg{order:2}.two{grid-template-columns:repeat(2,minmax(0,1fr))}.about{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}.two:not(.about)>h2,.two:not(.about) .stack h2{font-size:clamp(23px,2.7vw,34px)}}
 
@@ -253,32 +253,42 @@ body:not(.inner) .panel{grid-row:1;position:static}body:not(.inner) main{grid-co
 </section>
 
 <section class="band" id="skills" data-name="Skills">
+ <div id="skillhome">
  <div class="two"><h2>Tools I work with</h2>
  <p>I haven’t decided on a career path yet. For now I’m building a wide base: design software, programming and AI.</p></div>
+ <p class="hi">Choose one to see what I made with it.</p>
+ <div class="shots" id="skillcards"></div>
  <div class="tools">
-  <div><p>Design and code</p><ul><li>AutoCAD</li><li>SolidWorks</li><li>C</li></ul></div>
-  <div><p>Moderate experience</p><ul><li>AI</li></ul></div>
+  <div><p>I also use</p><ul><li>SolidWorks</li><li>C</li></ul></div>
   <div class="now"><p>Learning right now</p><ul><li>Python</li></ul></div>
  </div>
- <h3 class="ideas">My CAD work</h3>
+ </div>
+ <!-- each article below opens from its card. Its name, picture and small text are in SKILLS further down -->
+ <article id="skill-cad" hidden>
+ <h2 class="ideas">My CAD work</h2>
  <!-- EDIT HERE: one <div class="shot full cad"> block per drawing -->
  <div class="shots">
   <div class="shot side plan"><picture><source type="image/avif" srcset="images/cad-medical.avif"><img src="images/cad-medical.webp" loading="lazy" width="1000" height="1000" alt="AutoCAD floor plan of a medical center: four doctor chambers on the left, X-ray and first aid at the top, a waiting area in the middle, washrooms, reception, lift and stairs on the right, a medicine corner beside the main door"></picture><p class="say"><span class="big">Medical center design</span>A floor layout for the BUET medical center that I drew in AutoCAD. The waiting area sits in the middle, and all four doctor chambers open straight onto it. X-ray and first aid are side by side, and the medicine corner is right beside the main door.</p></div>
   <div class="shot full cad"><img src="images/cad-plate.webp" loading="lazy" width="1040" height="650" alt="AutoCAD drawing of a flat part with a round body, two holes, a slot in the middle and a rounded arm, with sizes marked"><p class="say"><span class="big">Drawn in AutoCAD</span>A part I drew in 2D. It has a curved body, two round holes, a slot in the middle and an arm with a rounded end, with the sizes marked on the drawing.</p></div>
  </div>
- <h3 class="ideas">Made with AI</h3>
+ </article>
+ <article id="skill-ai" hidden>
+ <h2 class="ideas">Made with AI</h2>
  <div class="habits">
   <div class="wide game"><picture><source type="image/avif" srcset="images/operation-nasif-800.avif 800w, images/operation-nasif-924.avif 924w" sizes="(min-width:600px) 85vw, 92vw"><img src="images/operation-nasif.webp" loading="lazy" style="background:url(data:image/webp;base64,UklGRkoAAABXRUJQVlA4ID4AAADQAQCdASoQAAoABUB8JagCdACnFKWNYADNk3QAJL0U5AT3WrRfwYUq0DGBNMJiy01h9nEoAHEy7IKFRLgAAA==) center/cover" alt="Operation Nasif gameplay: a rifle view down a harbor street with containers, warehouses and an enemy soldier"></picture><div><p class="tag">3D shooter game</p><h3>Operation Nasif</h3><p>A first-person shooter on a harbor at dusk. Get past 32 enemies and reach the green flare. It runs in the browser, on a computer or a touch screen.</p><a class="play" href="operation-nasif/">Play the game</a></div></div>
   <div class="wide game"><picture><source type="image/avif" srcset="images/ibn-firnas-800.avif 800w, images/ibn-firnas-1120.avif 1120w" sizes="(min-width:600px) 85vw, 92vw"><img src="images/ibn-firnas.webp" loading="lazy" style="background:url(data:image/webp;base64,UklGRjgAAABXRUJQVlA4ICwAAADQAQCdASoQAAoABUB8JYgCdAD0CAMPgADpGUyVvaEvowDKkcXCaoE30LAAAA==) center/cover" alt="A scene from the film: feathered wings gliding over the tiled roofs of old Córdoba"></picture><div><p class="tag">3D film, 4 minutes</p><h3>The Wings of Ibn Firnas</h3><p>The story of Abbas ibn Firnas, who is said to have built wings of feathers in 9th-century Córdoba and tried to fly. You can also explore the city yourself.</p><p class="why">Many people know the Wright brothers, but far fewer know that a man in Córdoba tried to fly about a thousand years before them. I wanted to tell his story.</p><a class="play" href="ibn-firnas/">Watch the film</a></div></div>
   <div class="wide game"><picture><source type="image/avif" srcset="images/house-world-800.avif 800w, images/house-world-1180.avif 1180w" sizes="(min-width:600px) 85vw, 92vw"><img src="images/house-world.webp" loading="lazy" style="background:url(data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAADwAQCdASoQAAoABUB8JbACdAEKgvyhb6wA/u/RNIEcrM8Db6NWPP7S8URwaqukBVB8c6r85UtuLzR+x/kDKAAA) center/cover" alt="One picture split in two: a crayon drawing of a house and sun on the left, the same house in 3D with a tree and a family on the right"></picture><div><p class="tag">3D world</p><h3>A house, a tree and the sun</h3><p>It starts as a child’s crayon drawing, then comes alive in 3D. Drag the sun to change the time of day, tap the tree to change the season, or pull back until home is a tiny planet.</p><a class="play" href="house-tree-sun/" target="_blank" rel="noopener">Open the drawing</a></div></div>
   <div class="wide game"><picture><source type="image/avif" srcset="images/money-app-800.avif 800w, images/money-app-1120.avif 1120w" sizes="(min-width:600px) 85vw, 92vw"><img src="images/money-app.webp" loading="lazy" style="background:url(data:image/webp;base64,UklGRjQAAABXRUJQVlA4ICgAAADQAQCdASoQAAoABUB8JYwC7AEO+oTcoAD+689eX5+z4q8lCm+KIAAA) center/cover" alt="Three screens of the money app: day by day costs, money left this month, and spending by category"></picture><div><p class="tag">App for myself</p><h3>My monthly money</h3><p>I made this to track my own spending. I put in my money for the month and my dining fee, add each cost, and it shows what is left and how much I can spend a day.</p><p class="why note">My own copy is private. The numbers in the picture are samples.</p></div></div>
  </div>
- <h3 class="ideas">Controlled by hand</h3>
+ </article>
+ <article id="skill-hand" hidden>
+ <h2 class="ideas">Controlled by hand</h2>
  <p class="hint">These use the front camera to follow your hand. Allow the camera, then try them.</p>
  <div class="habits picks three">
   <div><picture><source type="image/avif" srcset="images/doctor-strange-800.avif 800w, images/doctor-strange-1160.avif 1160w" sizes="(min-width:700px) 42vw, 92vw"><img src="images/doctor-strange.webp" loading="lazy" style="background:url(data:image/webp;base64,UklGRkgAAABXRUJQVlA4IDwAAADQAQCdASoQAAgABUB8JZgCdADHYJ2PoAD+70sW52GUu/nVZugFSybd6TCUuW536qM/7i0eQkqi7q96gAA=) center/cover" alt="A spinning gold magic ring with sparks"></picture><div><p class="tag">Camera effect</p><h3>Doctor Strange ring</h3><p>Draw a big circle in the air and a gold ring lights up on your palm. It turns with your wrist.</p><a class="play" href="handcast/" target="_blank" rel="noopener">Open Handcast</a></div></div>
   <div><picture><source type="image/avif" srcset="images/gesture-game-800.avif 800w, images/gesture-game-1280.avif 1280w" sizes="(min-width:700px) 42vw, 92vw"><img src="images/gesture-game.webp" loading="lazy" style="background:url(data:image/webp;base64,UklGRkIAAABXRUJQVlA4IDYAAADwAQCdASoQAAoABUB8JbACdAEO9F4ikGAA/sVAIJ7EBk1jQ/NUaMNkHlWMAyDtVI61JlwhAAA=) center/cover" alt="A hand drawn in white lines pulls back a slingshot, aiming at two green Gloops on a wooden hut"></picture><div><p class="tag">Hand game</p><h3>Gesture Game</h3><p>My take on Angry Birds, played in the air. Pinch the ball, pull back, and open your fingers to fire. It has eight levels.</p><a class="play" href="gesture-game/" target="_blank" rel="noopener">Play the game</a></div></div>
  </div>
+ </article>
 </section>
 
 <section class="band" id="play" data-name="Football">
@@ -523,6 +533,18 @@ $("trips").innerHTML = `<div id="tours"><h2>My tours</h2><p class="hi">Choose a 
     + `<div class="shots">${t.cards.map(card).join("")}${(t.facts || []).map(([n, x]) => `<p class="shot say"><span class="big">${n}</span>${x}</p>`).join("")}</div>`
     + (t.days || []).map(d => `<div class="day"><h3>${d.name}</h3><p>${d.date}</p><p>${d.places}</p></div><div class="shots">${d.cards.map(card).join("")}</div>`).join("")
     + `<div class="links pick last"><a href="#trek">All tours</a></div></article>`).join("");
+// SKILLS: one card on the Skills page for each group of projects. key, name, cover picture, its avif copy, small text. The number of projects is counted from the page.
+const SKILLS = [
+  ["cad", "CAD design", "cad-medical", "cad-medical.avif", "AutoCAD"],
+  ["ai", "Made with AI", "operation-nasif", "operation-nasif-800.avif", "Games, a film and an app"],
+  ["hand", "Controlled by hand", "doctor-strange", "doctor-strange-800.avif", "Camera projects"],
+];
+$("skillcards").innerHTML = SKILLS.map(([k, name, f, a, x]) => `<a class="shot" href="#skill-${k}"><picture><source type="image/avif" srcset="images/${a}"><img src="images/${f}.webp" alt="" loading="lazy"></picture><span class="say"><span class="big">${name}</span>${x}<br>${$("skill-" + k).querySelectorAll(".shot, .habits > div").length} projects</span></a>`).join("");
+SKILLS.forEach(([k]) => {
+  const e = $("skill-" + k), back = '<a href="#skills">All skills</a>';
+  e.insertAdjacentHTML("afterbegin", `<div class="links pick">${back}${SKILLS.map(o => `<a href="#skill-${o[0]}"${o[0] === k ? ' aria-current="page"' : ""}>${o[1]}</a>`).join("")}</div>`);
+  e.insertAdjacentHTML("beforeend", `<div class="links pick last">${back}</div>`);
+});
 // Photos of the open page load ahead, top to bottom, so they are ready before you scroll to them.
 let turn = 0;
 const still = v => new Promise(done => { const i = new Image(); i.onload = i.onerror = () => { v.poster = i.src; done(); }; i.src = v.dataset.poster; });
@@ -590,10 +612,12 @@ const enter = page => {
   entering = items.map((c, i) => c.animate([{ opacity: 0, transform: "translateY(28px)" }, { opacity: 1, transform: "none" }], { duration: 600, delay: 420 + Math.min(i, 8) * 80, easing: "cubic-bezier(.2,.8,.3,1)", fill: "backwards" }));
 };
 const route = () => {
-  const hash = location.hash.slice(1), tour = TOURS.find(t => "tour-" + t.key === hash);
-  const id = tour ? "trek" : PAGES.some(p => p[0] === hash) ? hash : "home";
+  const hash = location.hash.slice(1), tour = TOURS.find(t => "tour-" + t.key === hash), skill = SKILLS.find(([k]) => "skill-" + k === hash);
+  const id = tour ? "trek" : skill ? "skills" : PAGES.some(p => p[0] === hash) ? hash : "home";
   $("tours").hidden = !!tour;
   TOURS.forEach(t => { $("tour-" + t.key).hidden = t !== tour; });
+  $("skillhome").hidden = !!skill;
+  SKILLS.forEach(k => { $("skill-" + k[0]).hidden = k !== skill; });
   PAGES.forEach(([p]) => { $(p === "home" ? "hero" : p).hidden = p !== id; });
   $("work").hidden = id !== "home";
   document.body.classList.toggle("inner", id !== "home");
@@ -603,9 +627,9 @@ const route = () => {
     on ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current");
     if (on) $("opts").scrollTo({ left: a.offsetLeft - ($("opts").clientWidth - a.offsetWidth) / 2 });
   });
-  if (tour) { const row = $(hash).querySelector(".pick"), on = row.querySelector("[aria-current]"); row.scrollLeft = on.offsetLeft - row.offsetLeft - (row.clientWidth - on.offsetWidth) / 2; }
+  if (tour || skill) { const row = $(hash).querySelector(".pick"), on = row.querySelector("[aria-current]"); row.scrollLeft = on.offsetLeft - row.offsetLeft - (row.clientWidth - on.offsetWidth) / 2; }
   scrollTo(0, 0);
-  loadAhead(tour ? hash : id === "trek" ? "tours" : id);
+  loadAhead(tour || skill ? hash : id === "trek" ? "tours" : id === "skills" ? "skillhome" : id);
   if (id !== "home") enter($(id));
 };
 addEventListener("hashchange", route);
