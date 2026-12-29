@@ -72,7 +72,7 @@ main h2,footer h2{font-size:clamp(25px,3.5vw,44px)}
 
 /* outlined page name on the side */
 .band{position:relative}
-.band::before{content:attr(data-name);display:none;position:absolute;top:52px;left:max(18px,calc((100% - 1290px)/2));writing-mode:vertical-rl;rotate:180deg;font:400 clamp(56px,6.4vw,84px)/1 "Zen Dots",sans-serif;color:transparent;-webkit-text-stroke:1.4px #fff}
+.vname{display:none;position:absolute;top:52px;left:max(18px,calc((100% - 1290px)/2));writing-mode:vertical-rl;rotate:180deg;font:400 clamp(56px,6.4vw,84px)/1 "Zen Dots",sans-serif;color:transparent;-webkit-text-stroke:1.4px #fff}
 
 /* sections */
 main{container-type:inline-size}
@@ -97,14 +97,17 @@ main{container-type:inline-size}
 a.shot{color:#fff;text-decoration:none}a.shot>.say{display:block;color:#ffffffd9}a.shot .big{color:#fff}a.shot:hover img{opacity:.82}a.shot:hover .big{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
 #tours .shot img{aspect-ratio:4/3;object-position:50% 78%}.shot img[src*="nodalia"]{object-position:50% 72%}
 #trips article{scroll-margin-top:60vh}.shot.cad img{height:auto;aspect-ratio:1040/650!important;background:#212830}.mail{margin:22px 0 0;font-size:clamp(17px,2.2vw,22px)}.mail a{display:inline-block;padding:8px 0;color:#fff;font-weight:600;text-underline-offset:5px;overflow-wrap:anywhere}/* the big name: letters drop in one after another, then a warm light passes down them now and then */
-.ch{display:inline-block}
+.ch,.wd{display:inline-block}
 @media(prefers-reduced-motion:no-preference){
  #big{cursor:pointer;-webkit-tap-highlight-color:transparent}
  .ch{animation:drop .9s cubic-bezier(.2,1.25,.35,1) calc(var(--i)*.12s + .15s) both,glow 7s ease-in-out calc(var(--i)*.16s + 2.2s) infinite}
  #toggle{animation:fade .6s ease-out 1s both}
+ .vname .ch{animation-name:drop,line;animation-duration:.8s,7s;animation-delay:calc(var(--i)*.07s + .05s),calc(var(--i)*.14s + 2s)}
+ .wd{animation:drop .7s cubic-bezier(.2,1.25,.35,1) calc(var(--i)*.07s + .3s) both}
 }
 @keyframes drop{from{opacity:0;transform:translateY(-.7em) rotate(-9deg)}}
 @keyframes glow{0%,24%,100%{color:#fff;text-shadow:0 0 0 #ff6a4d00}10%{color:#ffc2ae;text-shadow:0 0 .28em #ff6a4dcc}}
+@keyframes line{0%,24%,100%{-webkit-text-stroke-color:#fff}10%{-webkit-text-stroke-color:#ff8f73}}
 @keyframes fade{from{opacity:0}}
 #trek{align-content:start}.links.pick{margin:0 0 clamp(32px,4vw,48px)}.links.pick.last{margin:clamp(40px,5vw,64px) 0 0}.links.pick [aria-current]{background:#fff;color:var(--night)}#tours .hi{margin-top:10px}
 @media(max-width:699px){.links.pick:not(.last){flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:calc(-1*clamp(16px,4vw,64px));padding-inline:clamp(16px,4vw,64px)}.links.pick a{flex:none;padding:11px 18px}}
@@ -150,7 +153,7 @@ input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--ink);cursor
 @container(min-width:560px){.shots{grid-template-columns:repeat(2,minmax(0,1fr))}.shot.full,.shot.side{grid-column:1/-1}.shot.full img{aspect-ratio:16/10}.shot.cover img{aspect-ratio:4/3;object-position:50% 92%}.shot.side{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center}}
 @container(min-width:660px){.path{grid-template-columns:repeat(3,minmax(0,1fr))}.row.lead img{aspect-ratio:16/10;object-position:50% 88%}.me img{max-width:380px}.row:not(.lead){grid-template-columns:repeat(2,minmax(0,1fr))}.row:not(.lead) .say{padding-block:24px}.row.flip button,.row.flip svg{order:2}.two{grid-template-columns:repeat(2,minmax(0,1fr))}.about{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}.two:not(.about)>h2,.two:not(.about) .stack h2{font-size:clamp(23px,2.7vw,34px)}}
 
-@media(min-width:700px){.band::before{display:block}.band{padding-left:max(clamp(108px,12vw,170px),calc((100% - 1060px)/2 + 60px))!important}}
+@media(min-width:700px){.vname{display:block}.band{padding-left:max(clamp(108px,12vw,170px),calc((100% - 1060px)/2 + 60px))!important}}
 @media(max-width:699px){
  .panel{grid-row:1;position:static;height:calc(100svh - 56px)}.photo{height:calc(100svh - 56px)}
  h1{font-size:min(27vw,15svh)}
@@ -519,6 +522,24 @@ box.onkeydown = e => { if (e.key === "ArrowLeft") show(at - 1); if (e.key === "A
 const STEPS = ["Cutting", "Stitching", "Packing"];
 const shirt = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3 2 7l2.500 5L7 11v10h10V11l2.500 1L22 7l-6-4c-1 2.500-7 2.500-8 0z"/></svg>';
 // each option opens its own page: only that section is shown
+// every page opens the same way: its name letter by letter, the title word by word, then the rest
+document.querySelectorAll(".band[data-name]").forEach(b => b.insertAdjacentHTML("beforeend", `<div class="vname" aria-hidden="true">${[...b.dataset.name].map((c, i) => `<span class="ch" style="--i:${i}">${c}</span>`).join("")}</div>`));
+document.querySelectorAll(".band[data-name] h2").forEach(h => {
+  const words = h.textContent.split(" "); h.textContent = "";
+  words.forEach((w, i) => { const e = document.createElement("span"); e.className = "wd"; e.style.setProperty("--i", i); e.textContent = w; h.append(i ? " " : "", e); });
+});
+let entering = [];
+const enter = page => {
+  entering.forEach(a => a.cancel()); entering = [];
+  if (calm) return;
+  const items = [], walk = e => { for (const c of e.children) {
+    if (c.matches(".vname,h2")) continue;
+    const r = c.getBoundingClientRect(); if (!r.height || r.top > innerHeight) continue;
+    c.children.length && (c.querySelector("h2") || r.height > innerHeight * .7 && !c.matches(".shot,.row,.kit")) ? walk(c) : items.push(c);
+  } };
+  walk(page);
+  entering = items.map((c, i) => c.animate([{ opacity: 0, transform: "translateY(28px)" }, { opacity: 1, transform: "none" }], { duration: 600, delay: 420 + Math.min(i, 8) * 80, easing: "cubic-bezier(.2,.8,.3,1)", fill: "backwards" }));
+};
 const route = () => {
   const hash = location.hash.slice(1), tour = TOURS.find(t => "tour-" + t.key === hash);
   const id = tour ? "trek" : PAGES.some(p => p[0] === hash) ? hash : "home";
@@ -536,6 +557,7 @@ const route = () => {
   if (tour) { const row = $(hash).querySelector(".pick"), on = row.querySelector("[aria-current]"); row.scrollLeft = on.offsetLeft - row.offsetLeft - (row.clientWidth - on.offsetWidth) / 2; }
   scrollTo(0, 0);
   loadAhead(tour ? hash : id === "trek" ? "tours" : id);
+  if (id !== "home") enter($(id));
 };
 addEventListener("hashchange", route);
 route();
