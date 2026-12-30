@@ -7,7 +7,7 @@
 export const TIERS = {
   low: { label: 'Low', pixelRatio: 1, scale: 0.8, msaa: 0, shadow: 1024, shadowFar: 200, shadowEvery: 2, ao: false, contact: false, shafts: 0, planar: 0, probe: 64, probeEvery: 24, trim: 130, dof: false, blur: false, bloomLevels: 4, particles: 0.35, crowd: 70, textures: 512 },
   medium: { label: 'Medium', pixelRatio: 1, scale: 1, msaa: 2, shadow: 1536, shadowFar: 280, shadowEvery: 1, ao: true, contact: false, shafts: 10, planar: 0, probe: 128, probeEvery: 5, trim: 200, dof: false, blur: true, bloomLevels: 5, particles: 0.6, crowd: 140, textures: 512 },
-  high: { label: 'High', pixelRatio: 1.5, scale: 1, msaa: 4, shadow: 2048, shadowFar: 380, shadowEvery: 1, ao: true, contact: true, shafts: 16, planar: 0.4, planarEvery: 2, probe: 256, probeEvery: 2, trim: 300, dof: false, blur: true, bloomLevels: 6, particles: 1, crowd: 220, textures: 512 },
+  high: { label: 'High', pixelRatio: 1.5, scale: 1, msaa: 4, shadow: 2048, shadowFar: 380, shadowEvery: 1, ao: true, contact: true, shafts: 16, planar: 0.4, planarEvery: 2, probe: 256, probeEvery: 2, trim: 300, dof: false, blur: true, bloomLevels: 6, particles: 1, crowd: 220, textures: 1024 },
   ultra: { label: 'Ultra', pixelRatio: 2, scale: 1, msaa: 4, shadow: 3072, shadowFar: 480, shadowEvery: 1, ao: true, contact: true, shafts: 26, planar: 0.6, planarEvery: 1, probe: 384, probeEvery: 1, trim: 420, dof: true, blur: true, bloomLevels: 6, particles: 1.4, crowd: 260, textures: 1024 },
 };
 export const ORDER = ['low', 'medium', 'high', 'ultra'];

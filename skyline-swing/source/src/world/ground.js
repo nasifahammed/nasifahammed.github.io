@@ -21,7 +21,7 @@ void road(inout Surface S, float dist) {
   vec3 white = vec3(0.74), yellow = vec3(0.72, 0.42, 0.05);
   float endD = min(p.y, len - p.y), run = step(6.6, endD), edge = lanes * LANE + 0.3;
   if (avenue > 0.5) { // bike lane
-    float bike = step(edge + 0.25, ax) * step(ax, edge + 2.0) * run; S.albedo = mix(S.albedo, vec3(0.05, 0.16, 0.08), bike * 0.75);
+    float bike = step(edge + 0.25, ax) * step(ax, edge + 2.0) * run; S.albedo = mix(S.albedo, vec3(0.045, 0.105, 0.062), bike * (0.35 + 0.5 * smoothstep(0.2, 0.6, fbm(vWPos.xz * 0.9)) * (0.7 + 0.3 * vnoise(vWPos.xz * 11.0))));
     paint(S, line(abs(ax - edge - 0.15), 0.07, px.x) * run, white); paint(S, line(abs(ax - edge - 2.1), 0.07, px.x) * run, white);
     if (vB.y > 0.62) S.albedo = mix(S.albedo, vec3(0.24, 0.07, 0.05), 0.7 * step(edge - LANE, ax) * step(ax, edge) * run); // bus lane
   } else paint(S, line(abs(ax - (w * 0.5 - 2.6)), 0.05, px.x) * dash(p.y, 1.2, 2.4, px.y) * run, white);
@@ -47,19 +47,31 @@ void road(inout Surface S, float dist) {
   }
 }
 
+/** Fallen leaves, gathered where the wind leaves them. */
+void litter(inout Surface S, vec2 uv, float amount) {
+  float near = 1.0 - smoothstep(16.0, 40.0, distance(vWPos, cameraPosition)); if (amount * near < 0.02) return;
+  for (int i = 0; i < 2; i++) {
+    vec2 p = uv * (3.3 + float(i) * 1.9) + float(i) * 11.0, id = floor(p); vec3 h = hash32(id + 5.0); if (h.x > amount * (0.35 + 0.65 * vnoise(uv * 0.5))) continue;
+    vec2 q = fract(p) - 0.3 - 0.4 * h.yz; float a = h.y * 40.0; q = vec2(cos(a) * q.x - sin(a) * q.y, sin(a) * q.x + cos(a) * q.y);
+    float d = abs(q.y) - 0.085 * (1.0 - pow(abs(q.x) / 0.17, 2.0)), m = clamp(-d / max(fwidth(q.y), 1e-3) + 0.5, 0.0, 1.0) * step(abs(q.x), 0.17) * near;
+    S.albedo = mix(S.albedo, mix(vec3(0.2, 0.12, 0.035), vec3(0.16, 0.15, 0.05), h.z) * (0.6 + 0.6 * h.y) * (1.0 - 0.4 * step(abs(q.y), 0.008)), m); S.rough = mix(S.rough, 0.75, m);
+  }
+}
+
 void surface(inout Surface S) {
   float kind = vA.x, dist = distance(vWPos, cameraPosition), bump = 1.0 - smoothstep(25.0, 110.0, dist); vec3 up = S.normal;
   vec3 T = vec3(1, 0, 0), B = vec3(0, 0, -1); vec2 uv = vec2(vWPos.x, -vWPos.z); float wet = 0.0;
   if (kind < 1.5) {
-    float patchy = fbm(vWPos.xz * 0.11); S.albedo = vec3(0.105) * (0.8 + 0.5 * patchy);
+    float patchy = fbm(vWPos.xz * 0.11); S.albedo = vec3(0.128, 0.124, 0.118) * (0.72 + 0.6 * patchy) * (0.9 + 0.2 * fbm(vWPos.xz * 1.3));
     vec2 pid = floor(vWPos.xz / vec2(7.0, 11.0)); float mend = step(0.86, hash2(pid)) * step(0.12, fract(vWPos.x / 7.0)) * step(0.2, fract(vWPos.z / 11.0)); S.albedo *= 1.0 - 0.35 * mend; // utility patches
     readLayer(S, 4.0, uv / 3.4, T, B, up, bump * 0.8);
     if (kind < 0.5) road(S, dist);
     // Water sits in the gutters and in worn hollows.
     float gutter = kind < 0.5 ? smoothstep(1.6, 0.1, vA.y * 0.5 - abs(vUvm.x)) : 0.0;
     float low = fbm(vWPos.xz * 0.16 + 5.0) + 0.16 * vnoise(vWPos.xz * 1.3) + gutter * 0.12;
-    wet = clamp(smoothstep(1.02 - uWet * 0.6, 1.27 - uWet * 0.6, low + 0.28), 0.0, 1.0);
-    S.albedo *= 1.0 - 0.45 * min(1.0, wet * 1.4 + uWet * 0.3); S.rough = mix(S.rough, 0.42, uWet * 0.45);
+    low += 0.09 * (fbm(vWPos.xz * 3.1) - 0.5); float damp = smoothstep(0.96 - uWet * 0.6, 1.2 - uWet * 0.6, low + 0.16); wet = smoothstep(1.14 - uWet * 0.6, 1.24 - uWet * 0.6, low + 0.16);
+    S.albedo *= 1.0 - 0.42 * damp - 0.12 * wet; S.rough = mix(S.rough, 0.5, damp * 0.8);
+    if (kind < 0.5) litter(S, uv, gutter * 0.85);
     S.ao *= 1.0 - 0.35 * gutter;
   } else if (kind < 2.5) {
     vec2 q = vWPos.xz, e2 = min(q - vB.xz, vB.yw - q); float e = min(e2.x, e2.y);
@@ -72,7 +84,7 @@ void surface(inout Surface S) {
       S.albedo = vA.z < -0.5 ? vec3(0.46, 0.42, 0.37) : mix(vec3(0.34, 0.335, 0.325), vec3(0.4, 0.37, 0.33), vA.y);
       readLayer(S, 5.0, uv / 3.0, T, B, up, bump); S.albedo *= 0.7 + 0.5 * fbm(q * 0.21);
       float px = max(fwidth(e), 1e-3), curb = clamp((0.3 - e) / px + 0.5, 0.0, 1.0); S.albedo = mix(S.albedo, vec3(0.42, 0.41, 0.39), curb * 0.8); S.albedo *= 1.0 - 0.5 * line(abs(e - 0.31), 0.012, px);
-      wet = 0.5 * clamp(smoothstep(1.1 - uWet * 0.6, 1.2 - uWet * 0.6, fbm(q * 0.23 + 40.0) + 0.24), 0.0, 1.0); S.albedo *= 1.0 - 0.35 * wet;
+      litter(S, uv, 0.4 * smoothstep(3.4, 0.4, e)); wet = 0.5 * clamp(smoothstep(1.1 - uWet * 0.6, 1.2 - uWet * 0.6, fbm(q * 0.23 + 40.0) + 0.24), 0.0, 1.0); S.albedo *= 1.0 - 0.35 * wet;
       // Corner ramps with tactile paving.
       vec2 r = abs(e2 - vec2(1.0, 2.6)) - vec2(0.55, 0.9); float pad = step(max(r.x, r.y), 0.0); S.albedo = mix(S.albedo, vec3(0.55, 0.36, 0.06), pad * 0.7);
     }

@@ -14,15 +14,17 @@ const DEPTH = /* glsl */`
 uniform sampler2D tDepth; uniform mat4 uInvProj, uInvView; uniform vec2 uTexel;
 float rawDepth(vec2 uv) { return textureLod(tDepth, uv, 0.0).r; }
 vec3 viewPos(vec2 uv, float d) { vec4 p = uInvProj * vec4(vec3(uv, d) * 2.0 - 1.0, 1.0); return p.xyz / p.w; }
-vec3 viewAt(vec2 uv) { return viewPos(uv, rawDepth(uv)); }
+// Snap to the depth texel actually read: half-size passes sit exactly between texels, and rounding there shows up as bands.
+vec2 snap(vec2 uv) { return (floor(uv / uTexel + 0.25) + 0.5) * uTexel; }
+vec3 viewAt(vec2 uv) { uv = snap(uv); return viewPos(uv, rawDepth(uv)); }
 float ign(vec2 p) { return fract(52.9829189 * fract(dot(p, vec2(0.06711056, 0.00583715)))); }`;
 
 const AO = /* glsl */`
 varying vec2 vUv; ${DEPTH}
 uniform mat4 uProj; uniform vec3 uSunView; uniform float uContact;
 void main() {
-  float d = rawDepth(vUv); if (d >= 0.99999) { gl_FragColor = vec4(1.0); return; }
-  vec3 p = viewPos(vUv, d); float z = -p.z;
+  float d = rawDepth(snap(vUv)); if (d >= 0.99999) { gl_FragColor = vec4(1.0); return; }
+  vec3 p = viewAt(vUv); float z = -p.z;
   // Normal from the flatter of the two neighbours on each axis, so edges stay clean.
   vec3 l = p - viewAt(vUv - vec2(uTexel.x, 0.0)), r = viewAt(vUv + vec2(uTexel.x, 0.0)) - p, b = p - viewAt(vUv - vec2(0.0, uTexel.y)), t = viewAt(vUv + vec2(0.0, uTexel.y)) - p;
   vec3 n = normalize(cross(abs(l.z) < abs(r.z) ? l : r, abs(b.z) < abs(t.z) ? b : t));
@@ -114,7 +116,7 @@ void main() {
   float ca = r2 * (0.0012 + 0.005 * uSpeed); if (ca > uTexel.x * 0.3) { c.r = textureLod(tColor, vUv + p * ca, 0.0).r; c.b = textureLod(tColor, vUv - p * ca, 0.0).b; }
   c += textureLod(tBloom, vUv, 0.0).rgb * uBloom; c *= vec3(1.07, 1.0, 0.9) * uExposure * (1.0 - 0.5 * smoothstep(0.14, 0.62, r2)); c = aces(c * 1.5);
   c = pow(c, vec3(1.0 / 2.2)); float l = dot(c, vec3(0.299, 0.587, 0.114));
-  c = mix(vec3(l), c, 1.13); c += uShadow * (1.0 - smoothstep(0.0, 0.5, l)) + uHigh * smoothstep(0.45, 1.0, l); c = mix(c, c * c * (3.0 - 2.0 * c), 0.24);
+  c = mix(vec3(l), c, 1.0); c += uShadow * (1.0 - smoothstep(0.0, 0.5, l)) + uHigh * smoothstep(0.45, 1.0, l); c = mix(c, c * c * (3.0 - 2.0 * c), 0.24);
   gl_FragColor = vec4(clamp(c, 0.0, 1.0) * uFade, 1.0);
 }`;
 
@@ -142,7 +144,7 @@ export class Pipeline {
     this.shafts = mat(SHAFTS, { tShadow: u(null), uCascade: u([new THREE.Matrix4(), new THREE.Matrix4()]), uTile: u([new THREE.Vector4(), new THREE.Vector4()]), uSunDir: G.uSun, uSunColor: G.uSunColor, uFogP: G.uFog, uStrength: u(1) }, { STEPS: 16, RANGE: '300.0' });
     this.lens = mat(LENS, { tColor: u(null), tAO: u(null), tShafts: u(null), uPrev: u(new THREE.Matrix4()), uHero: u(new THREE.Vector3()), uBlur: u(0.5), uFocusDist: u(6), uAperture: u(0.0022), uAOOn: u(0) });
     this.down = mat(DOWN, { tInput: u(null), uStep: u(new THREE.Vector2()), uFirst: u(0) }); this.up = mat(UP, { tInput: u(null), tAdd: u(null), uStep: u(new THREE.Vector2()), uMix: u(1) });
-    this.grade = mat(GRADE, { tColor: u(null), tBloom: u(null), uExposure: u(1), uBloom: u(0.075), uTime: G.uTime, uSpeed: u(0), uFade: u(1), uShadow: u(new THREE.Vector3(0.002, 0.003, 0.008)), uHigh: u(new THREE.Vector3(0.018, 0.008, -0.014)) });
+    this.grade = mat(GRADE, { tColor: u(null), tBloom: u(null), uExposure: u(1), uBloom: u(0.075), uTime: G.uTime, uSpeed: u(0), uFade: u(1), uShadow: u(new THREE.Vector3(0.003, 0.003, 0.004)), uHigh: u(new THREE.Vector3(0.018, 0.008, -0.014)) });
     this.fxaa = mat(FXAA, { tInput: u(null), uSeed: u(0) }); this.black = new THREE.DataTexture(new Uint8Array([0, 0, 0, 255]), 1, 1); this.black.needsUpdate = true; this.prev = new THREE.Matrix4(); this.first = true; this.targets = [];
   }
 

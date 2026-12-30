@@ -5,7 +5,7 @@ import { both, box, clamp, cylinderX, ellipsoid, grow, mesh, mirrorX, polygon, s
 
 const { abs, max, min } = Math;
 /** surface.w codes, read by the prop shader. */
-export const LAMP = { HEAD: 1, TAIL: 2, RED: 3, AMBER: 4, GREEN: 5, STREET: 6, SIGN: 7, LEAF: 8, GLASS: 9 };
+export const LAMP = { HEAD: 1, TAIL: 2, RED: 3, AMBER: 4, GREEN: 5, STREET: 6, SIGN: 7, LEAF: 8, GLASS: 9, BARK: 10 };
 const W = linear(0xffffff);
 
 /* ---------------------------------------------------------------- vehicles */
@@ -16,21 +16,25 @@ const inset = (poly, d) => { const f = polygon(poly); return (x, y) => f(x, y) +
 
 function car(o, lod = 0) {
   const skin = [0.012, 0.03, 0.05][lod], sink = [0.008, 0.03, 0.05][lod]; // thicker shells for coarser meshes
-  const body = hull(o.body, (y) => o.w - 0.05 * max(0, 0.55 - y) - 0.09 * max(0, y - 0.72), 0.13);
+  // Seen from above the corners wrap round; seen from behind the flanks swell at hip height.
+  const side = polygon(o.body), plan = (z) => 0.2 * max(0, (abs(z) - 1.45) / 0.88) ** 2.4;
+  const body = (p) => smax(side(p[2], p[1]), abs(p[0]) - (o.w - 0.06 * max(0, 0.6 - p[1]) - 0.16 * max(0, p[1] - 0.76) - 0.012 * Math.exp(-(((p[1] - 0.58) / 0.07) ** 2)) - plan(p[2])), 0.13);
   const cabW = (y) => o.w - 0.09 - o.tumble * max(0, y - o.belt);
   const cab = hull(o.cab, cabW, 0.09);
   const arches = union(...o.axles.flatMap((z) => [cylinderX([o.w, o.r, z], o.r + 0.06, 0.26), cylinderX([-o.w, o.r, z], o.r + 0.06, 0.26)]));
   const shell = (p) => smax(body(p), -arches(p), 0.03);
   const frame = inset(o.cab, 0.09);
   // Roof skin and pillars are the cab minus its side windows.
-  const roof = (p) => max(cab(p) - skin, min(o.top - [0.055, 0.09, 0.14][lod] - p[1], max(-frame(p[2], p[1]), 0.5 - abs(p[0])), max(abs(p[2] - o.pillar) - 0.045, 0.5 - abs(p[0]))));
+  const panes = (p, post) => { const edge = cabW(p[1]) - post - abs(p[0]); return min(o.top - [0.06, 0.09, 0.14][lod] - p[1], max(-frame(p[2], p[1]), edge), max(abs(p[2] - o.pillar) - 0.045, edge)); };
+  const roof = (p) => max(cab(p) - skin, panes(p, 0.16));
   const on = (b, g = 0.012) => both(grow(shell, g), b);
   const f = o.front, r = o.rear;
   const list = [
     { sdf: shell, c: W, s: [0.28, 0.35, 1, 0] },
-    { sdf: roof, c: W, s: [0.28, 0.35, 1, 0], cell: 0.036 },
-    { sdf: (p) => cab(p) + sink, c: linear(0x0c1114), s: [0.06, 0.6, 0, LAMP.GLASS / 10] },
-    { sdf: on(mirrorX(box([o.w - 0.32, o.lamp, f - 0.05], [0.25, 0.07, 0.32], 0.03))), c: linear(0xe8eef2), s: [0.12, 0.2, 0, LAMP.HEAD / 10], fine: true },
+    // Close up the cab is one smooth skin and the shader cuts the windows along the distance stored in uv, so frames stay crisp.
+    ...(lod ? [{ sdf: roof, c: W, s: [0.28, 0.35, 1, 0], cell: [0, 0.045, 0.075][lod] }, { sdf: (p) => cab(p) + sink, c: linear(0x0c1114), s: [0.06, 0.6, 0, LAMP.GLASS / 10] }]
+      : [{ sdf: cab, c: W, s: [0.28, 0.35, 1, 0], cell: 0.05, whole: true, uv: (p) => [30 + clamp(panes(p, 0.085), -0.3, 0.3) * 10, p[1] / o.belt] }]),
+    { sdf: on(mirrorX(box([o.w - 0.32, o.lamp, f - 0.05], [0.25, 0.07, 0.32], 0.03))), c: linear(0x8d979d), s: [0.08, 0.75, 0, LAMP.HEAD / 10], fine: true },
     { sdf: on(mirrorX(box([o.w - 0.26, o.lamp + 0.12, r + 0.02], [0.24, 0.065, 0.16], 0.03))), c: linear(0x8a0d0d), s: [0.15, 0.1, 0, LAMP.TAIL / 10], fine: true },
     { sdf: on(box([0, o.lamp - 0.12, f], [0.5, 0.11, 0.3], 0.03)), c: linear(0x0b0c0d), s: [0.4, 0.5, 0, 0], fine: true },
     { sdf: on((p) => p[1] - 0.34, 0.014), c: linear(0x121314), s: [0.75, 0, 0, 0] },
@@ -94,24 +98,25 @@ function wheels(geo, axles, x, r, width, seg) {
     if (seg < 10) continue;
     const rim = new T.CylinderGeometry(r * 0.66, r * 0.62, 0.02, seg); rim.translate(0, width / 2 + 0.004, 0); put(rim, 0x3b3e41, [0.35, 0.9, 0, 0]);
     if (seg < 16) continue;
-    for (let k = 0; k < 5; k++) {
-      const b = new T.BoxGeometry(r * 0.15, 0.03, r * 0.6); b.translate(0, width / 2 + 0.012, r * 0.32); b.rotateY((k / 5) * Math.PI * 2); put(b, 0xb4b8bc, [0.3, 0.95, 0, 0]);
+    for (let k = 0; k < 10; k++) { // five split spokes
+      const b = new T.BoxGeometry(r * 0.065, 0.026, r * 0.6); b.translate(0, width / 2 + 0.012, r * 0.33); b.rotateY((Math.floor(k / 2) / 5) * Math.PI * 2 + (k % 2 ? 0.15 : -0.15)); put(b, 0xb4b8bc, [0.3, 0.95, 0, 0]);
     }
     const lip = new T.TorusGeometry(r * 0.66, 0.014, 5, seg); lip.rotateX(Math.PI / 2); lip.translate(0, width / 2 + 0.01, 0); put(lip, 0xb4b8bc, [0.3, 0.95, 0, 0]);
   }
 }
 
-function vehicle(list, half, wheel, lod) {
-  const geo = new Geo(), cell = [0.05, 0.08, 0.12][lod], error = [0.003, 0.014, 0.05][lod];
+/** @param o car description; gives body panels coordinates so the shader can draw doors on them */
+function vehicle(list, half, wheel, lod, o) {
+  const geo = new Geo(), cell = [o ? 0.034 : 0.05, 0.08, 0.12][lod], error = [o ? 0.0014 : 0.003, 0.014, 0.05][lod];
   for (const q of list) {
     if (lod === 2 && q.fine) continue;
-    const m = simplify(mesh(q.sdf, [-half[0], 0.05, -half[2]], half, q.cell ?? (q.fine ? 0.04 : cell)), q.cell ? error * 0.6 : error);
+    const raw = mesh(q.sdf, [-half[0], 0.05, -half[2]], half, q.cell ?? (q.fine ? (lod ? 0.04 : 0.03) : cell)), m = q.whole ? raw : simplify(raw, q.cell && lod < 2 ? error * 0.8 : error);
     geo.addMesh(m, (p, n) => {
       const under = clamp((p[1] - 0.12) / 0.5, 0.35, 1); // ground occlusion
-      return { c: q.c.map((x) => x * (n[1] < -0.3 ? 0.35 : under)), s: q.s };
+      return { c: q.c.map((x) => x * (n[1] < -0.3 ? 0.35 : under)), s: q.s, uv: q.uv ? q.uv(p) : o && [p[2] - o.pillar + 10, p[1] / o.belt] };
     });
   }
-  wheels(geo, wheel.z, wheel.x, wheel.r, wheel.w, [20, 12, 7][lod]);
+  wheels(geo, wheel.z, wheel.x, wheel.r, wheel.w, [28, 12, 7][lod]);
   return geo;
 }
 
@@ -207,11 +212,11 @@ function planter() {
 
 function tree(seed, height, spread, cards) {
   let s = seed; const rnd = () => ((s = (s * 48271) % 2147483647) / 2147483647), g = new Geo();
-  const BARK = 0x5b4c3d, tips = [], seg = cards > 120 ? 7 : cards > 30 ? 5 : 3;
+  const BARK = 0x6a5c4d, tips = [], seg = cards > 120 ? 10 : cards > 30 ? 5 : 3;
   const limb = (a, b, r1, r2) => {
     const d = new T.Vector3().subVectors(b, a), c = new T.CylinderGeometry(r2, r1, d.length(), seg, 1, true);
     c.translate(0, d.length() / 2, 0); c.applyQuaternion(new T.Quaternion().setFromUnitVectors(new T.Vector3(0, 1, 0), d.normalize())); c.translate(a.x, a.y, a.z);
-    add(g, c, BARK, 0.95, 0);
+    add(g, c, BARK, 0.95, 0, 0, LAMP.BARK);
   };
   const v = (x, y, z) => new T.Vector3(x, y, z);
   add(g, at(slab(1.5, 0.03, 1.5), 0, 0.012, 0), 0x2e241b, 1, 0); // soil in the tree pit
@@ -222,22 +227,22 @@ function tree(seed, height, spread, cards) {
     const a = (i / limbs) * Math.PI * 2 + rnd(), m = fork.clone().add(v(Math.cos(a) * spread * 0.34, height * (0.17 + rnd() * 0.1), Math.sin(a) * spread * 0.34));
     limb(fork, m, 0.085, 0.05);
     for (let k = 0; k < (cards > 120 ? 3 : 1); k++) {
-      const e = m.clone().add(v(Math.cos(a + (rnd() - 0.5) * 2) * spread * 0.4, height * (0.12 + rnd() * 0.16), Math.sin(a + (rnd() - 0.5) * 2) * spread * 0.4));
+      const e = m.clone().add(v(Math.cos(a + (rnd() - 0.5) * 2) * spread * 0.3, height * (0.09 + rnd() * 0.11), Math.sin(a + (rnd() - 0.5) * 2) * spread * 0.3));
       if (cards > 30) limb(m, e, 0.045, 0.015); tips.push(e);
     }
   }
-  const centre = v(0, height * 0.66, 0), size = cards > 120 ? 1.05 : cards > 30 ? 1.8 : 3.4;
+  const centre = v(0, height * 0.66, 0), size = cards > 120 ? 1.0 : cards > 30 ? 1.7 : 3.4;
   for (let i = 0; i < cards; i++) {
-    const u = rnd() * 2 - 1, a = rnd() * Math.PI * 2, q = Math.sqrt(1 - u * u), r = 0.55 + 0.45 * Math.sqrt(rnd());
-    const lump = 0.82 + 0.25 * Math.sin(a * 3 + seed) * q + 0.12 * Math.sin(u * 7 + a * 2);
+    const u = rnd() * 2 - 1, a = rnd() * Math.PI * 2, q = Math.sqrt(1 - u * u), r = 0.42 + 0.58 * Math.sqrt(rnd());
+    const lump = 0.84 + 0.2 * Math.sin(a * 3 + seed) * q + 0.13 * Math.sin(u * 7 + a * 2) + 0.07 * Math.sin(a * 7 - u * 5);
     const p = centre.clone().add(v(Math.cos(a) * q * spread * r * lump, u * height * 0.33 * r * lump, Math.sin(a) * q * spread * r * lump));
     const n = p.clone().sub(centre).multiply(v(1, 1.1, 1)).normalize(), w = size * (0.75 + rnd() * 0.5), card = new T.PlaneGeometry(w, w);
     card.applyQuaternion(new T.Quaternion().setFromUnitVectors(v(0, 0, 1), n.clone().add(v(rnd() - 0.5, rnd() - 0.5, rnd() - 0.5)).normalize()));
     card.rotateY(0); card.translate(p.x, p.y, p.z);
     // Leaves are lit as one round crown, not as flat cards.
     const N = card.attributes.normal; for (let k = 0; k < 4; k++) N.setXYZ(k, n.x, n.y * 0.8 + 0.25, n.z);
-    const inner = 0.45 + 0.55 * clamp((r * lump - 0.45) / 0.5, 0, 1) * (0.75 + 0.25 * u), hue = rnd();
-    const c = [0.115 + hue * 0.05, 0.19 + hue * 0.05, 0.042].map((x) => x * inner);
+    const inner = 0.3 + 0.7 * clamp((r * lump - 0.45) / 0.5, 0, 1) * (0.75 + 0.25 * u), hue = rnd();
+    const c = [0.088 + hue * 0.05, 0.135 + hue * 0.045, 0.04].map((x) => x * inner);
     const uv = card.attributes.uv; const ox = Math.floor(rnd() * 2) / 2, oy = Math.floor(rnd() * 2) / 2; for (let k = 0; k < 4; k++) uv.setXY(k, ox + uv.getX(k) / 2, oy + uv.getY(k) / 2);
     g.addThree(card, c, [0.75, 0, 0, LAMP.LEAF / 10]);
   }
@@ -262,14 +267,14 @@ export function buildKit() {
   const out = [], push = (name, geo) => out.push({ name, geo });
   const sW = { z: SEDAN.axles, x: 0.81, r: 0.33, w: 0.21 }, uW = { z: SUV.axles, x: 0.85, r: 0.38, w: 0.23 };
   for (const lod of [0, 1, 2]) {
-    push(`sedan_${lod}`, vehicle(car(SEDAN, lod), [1.2, 1.6, 2.5], sW, lod));
-    push(`taxi_${lod}`, vehicle(car({ ...SEDAN, sign: true }, lod), [1.2, 1.8, 2.5], sW, lod));
-    push(`suv_${lod}`, vehicle(car(SUV, lod), [1.25, 1.95, 2.55], uW, lod));
+    push(`sedan_${lod}`, vehicle(car(SEDAN, lod), [1.2, 1.6, 2.5], sW, lod, SEDAN));
+    push(`taxi_${lod}`, vehicle(car({ ...SEDAN, sign: true }, lod), [1.2, 1.8, 2.5], sW, lod, SEDAN));
+    push(`suv_${lod}`, vehicle(car(SUV, lod), [1.25, 1.95, 2.55], uW, lod, SUV));
     push(`truck_${lod}`, vehicle(truck(), [1.3, 3.4, 3.6], { z: [2.55, -2.05], x: 0.92, r: 0.44, w: 0.28 }, lod));
     push(`bus_${lod}`, vehicle(bus(), [1.4, 3.5, 6.1], { z: [3.7, -3.2], x: 1.1, r: 0.48, w: 0.3 }, lod));
   }
   for (const lod of [0, 1]) { push(`streetlight_${lod}`, streetlight(lod)); push(`signal_${lod}`, signal(lod)); }
-  [[7, 8.6, 2.9], [91, 10.4, 3.4]].forEach(([seed, h, r], i) => { for (const [lod, n] of [[0, 260], [1, 80], [2, 20]]) push(`tree${i}_${lod}`, tree(seed, h, r, n)); });
+  [[7, 8.6, 2.9], [91, 10.4, 3.4]].forEach(([seed, h, r], i) => { for (const [lod, n] of [[0, 460], [1, 110], [2, 22]]) push(`tree${i}_${lod}`, tree(seed, h, r, n)); });
   push('bench_0', bench()); push('hydrant_0', hydrant()); push('bin_0', bin()); push('mailbox_0', mailbox());
   push('shelter_0', shelter()); push('newsbox_0', newsbox()); push('planter_0', planter()); push('pedestrian_0', pedestrian());
   return out;

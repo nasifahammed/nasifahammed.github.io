@@ -19,27 +19,45 @@ const FURNITURE = ['bench', 'hydrant', 'bin', 'mailbox', 'shelter', 'newsbox', '
 const CELL = 64;
 
 const PROP_SURFACE = /* glsl */`
-varying vec4 vC; flat varying vec3 vPaint; varying vec4 vSf; flat varying vec4 vIn; varying vec2 vLeaf; uniform sampler2D uLeaf;
+varying vec4 vC; flat varying vec3 vPaint; varying vec4 vSf; flat varying vec4 vIn; varying vec3 vLeaf; uniform sampler2D uLeaf;
 void surface(inout Surface S) {
   float code = floor(vSf.w * 10.0 + 0.5); S.albedo = vC.rgb * mix(vec3(1.0), vPaint, step(0.5, vSf.z)); S.rough = vSf.x; S.metal = vSf.y;
   if (code > 7.5 && code < 8.5) {
-    vec4 l = texture2D(uLeaf, vLeaf); if (l.a < 0.42) discard;
-    S.albedo *= 0.55 + 0.75 * l.r; S.albedo *= mix(vec3(0.85, 1.0, 0.8), vec3(1.25, 1.02, 0.7), vIn.x); S.normal = normalize(vWNormal);
+    vec4 l = texture2D(uLeaf, vLeaf.xy); if (l.a < 0.42) discard;
+    S.albedo *= 0.8 + 1.0 * l.r; S.albedo *= mix(vec3(0.9, 1.0, 0.86), vec3(1.2, 1.0, 0.74), vIn.x) * (0.75 + 0.5 * vnoise(vWPos.xz * 0.9 + vWPos.y)); S.normal = normalize(vWNormal);
     // Leaves glow when the sun is behind them.
-    vec3 v = normalize(cameraPosition - vWPos); S.emissive = S.albedo * uSunColor * 0.10 * pow(max(dot(-v, uSun), 0.0), 3.0); S.ao = 0.85;
+    vec3 v = normalize(cameraPosition - vWPos); S.emissive = S.albedo * uSunColor * 0.13 * pow(max(dot(-v, uSun), 0.0), 3.0); S.ao = 0.85;
   } else {
-    if (vSf.z > 0.5) { S.albedo *= 0.82 + 0.25 * vnoise(vWPos.xz * 3.0 + vWPos.y * 2.0); }
-    if (code == 1.0) S.emissive = vec3(1.0, 0.94, 0.82) * mix(0.5, 9.0, uNight) * vIn.w;
+    float near = 1.0 - smoothstep(18.0, 45.0, distance(vWPos, cameraPosition));
+    if (vLeaf.x > 25.0) { // cab: windows, rubber seals, painted pillars and roof
+      float d = (vLeaf.x - 30.0) * 0.1, w = max(fwidth(d), 1e-4), glass = clamp(d / w + 0.5, 0.0, 1.0), seal = clamp((d + 0.016) / w + 0.5, 0.0, 1.0);
+      S.albedo = mix(mix(S.albedo * 0.92, vec3(0.012), seal), vec3(0.085, 0.09, 0.09), glass); S.rough = mix(mix(0.22, 0.6, seal), 0.05, glass); S.metal = mix(mix(S.metal, 0.0, seal), 0.55, glass);
+      S.emissive += vec3(0.05, 0.047, 0.042) * glass * smoothstep(1.32, 1.0, vLeaf.y) * smoothstep(0.3, 0.6, vnoise(vWPos.xz * 2.3)) * (1.0 - uNight); // seats and dash, faintly
+    } else if (vSf.z > 0.9 && vLeaf.x > 5.0) { // car body: door shuts, handles, sill line and road film
+      vec2 q = vec2(vLeaf.x - 10.0, vLeaf.y); vec2 px = max(fwidth(q), vec2(1e-4)); float side = smoothstep(0.55, 0.75, vLeaf.z) * near;
+      float bow = 0.07 * smoothstep(0.75, 0.35, q.y), door = step(0.4, q.y) * step(q.y, 1.04) * step(-0.98, q.x) * step(q.x, 1.02);
+      float seam = max(line(abs(q.x), 0.006, px.x), max(line(abs(q.x - 1.0 + bow), 0.006, px.x), line(abs(q.x + 0.96 - bow), 0.006, px.x))) * step(0.4, q.y) * step(q.y, 1.06);
+      seam = max(seam, line(abs(q.y - 0.405), 0.005, px.y) * door);
+      S.albedo *= 1.0 - 0.88 * seam * side; S.rough = mix(S.rough, 0.7, seam * side);
+      vec2 g = abs(vec2(q.x < 0.0 ? q.x + 0.76 : q.x - 0.2, q.y - 0.885)) - vec2(0.1, 0.014); float grip = step(max(g.x, g.y), 0.0) * side;
+      S.albedo = mix(S.albedo * (1.0 - 0.6 * side * step(max(g.x - 0.01, g.y - 0.012), 0.0)), vec3(0.32), grip * 0.75); S.metal = mix(S.metal, 0.8, grip);
+      float dust = smoothstep(0.75, 0.32, q.y) * (0.35 + 0.65 * vnoise(vWPos.xz * 5.0 + vWPos.y * 9.0)); S.albedo = mix(S.albedo, vec3(0.13, 0.12, 0.105), dust * 0.45); S.rough = mix(0.2, 0.62, dust);
+    } else if (vSf.z > 0.5) S.albedo *= 0.82 + 0.25 * vnoise(vWPos.xz * 3.0 + vWPos.y * 2.0);
+    if (code == 10.0) { // bark: long ridges, lichen, dark cracks
+      float a = atan(vWNormal.z, vWNormal.x), r = vnoise(vec2(a * 5.0 + 0.8 * vnoise(vWPos.yx * 3.0), vWPos.y * 2.6)), k = smoothstep(0.32, 0.6, r); S.albedo *= mix(0.42, 1.08, k) * (0.8 + 0.4 * vnoise(vec2(a * 9.0, vWPos.y * 17.0)));
+      S.albedo = mix(S.albedo, vec3(0.17, 0.19, 0.12), 0.35 * smoothstep(0.55, 0.8, fbm(vec2(a, vWPos.y) * 1.4))); S.ao *= mix(0.6, 1.0, k);
+    }
+    if (code == 1.0) { S.emissive = vec3(1.0, 0.94, 0.82) * mix(0.25, 9.0, uNight) * vIn.w; S.albedo *= 0.55 + 0.6 * step(0.35, fract(vWPos.y * 22.0)); }
     else if (code == 2.0) S.emissive = vec3(1.0, 0.02, 0.01) * (1.4 * uNight * vIn.w + 5.0 * vIn.x);
     else if (code >= 3.0 && code <= 5.0) { float on = 1.0 - step(0.5, abs(code - 3.0 - vIn.x)); S.emissive = vC.rgb * on * 9.0; S.albedo *= 0.08; }
     else if (code == 6.0) S.emissive = vec3(1.0, 0.82, 0.58) * mix(0.12, 11.0, smoothstep(0.15, 0.6, uNight));
     else if (code == 7.0) S.emissive = S.albedo * mix(0.35, 3.0, uNight);
-    else if (code == 9.0) { S.rough = 0.05; S.metal = 0.75; S.albedo = vec3(0.13, 0.15, 0.16); S.emissive = vec3(0.012) ; }
+    else if (code == 9.0) { S.rough = 0.05; S.metal = 0.55; S.albedo = vec3(0.085, 0.09, 0.09); S.emissive = vec3(0.006); }
   }
   S.ao *= mix(0.62, 1.0, smoothstep(0.0, 40.0, vWPos.y));
 }`;
-const HEAD = `attribute vec4 color, _surface, aInst; varying vec4 vC; flat varying vec3 vPaint; varying vec4 vSf; flat varying vec4 vIn; varying vec2 vLeaf;`;
-const END = `vC = color; vSf = _surface; vIn = aInst; vLeaf = uv;
+const HEAD = `attribute vec4 color, _surface, aInst; varying vec4 vC; flat varying vec3 vPaint; varying vec4 vSf; flat varying vec4 vIn; varying vec3 vLeaf;`;
+const END = `vC = color; vSf = _surface; vIn = aInst; vLeaf = vec3(uv, abs(normal.x));
 #ifdef USE_INSTANCING_COLOR
   vPaint = instanceColor;
 #else

@@ -10,9 +10,9 @@ import { G } from '../render/surface.js';
 const deg = THREE.MathUtils.degToRad;
 
 export const TIMES = {
-  golden: { name: 'Golden hour', elevation: 21, azimuth: 214, rayleigh: 1.9, mie: 0.0035, coverage: 0.42, density: 0.42, sun: 0xffc58a, sunPower: 9.2, exposure: 0.74, env: 1.35, night: 0.22, fog: [0.00085, 0.0062, 0.85], shafts: 0.55, hemi: 0.8 },
-  day: { name: 'Midday', elevation: 52, azimuth: 205, rayleigh: 1.15, mie: 0.004, coverage: 0.36, density: 0.4, sun: 0xfff1dc, sunPower: 7.6, exposure: 0.66, env: 1.15, night: 0.0, fog: [0.0008, 0.0052, 0.9], shafts: 0.45, hemi: 0.6 },
-  dusk: { name: 'Dusk', elevation: 3.2, azimuth: 236, rayleigh: 2.6, mie: 0.006, coverage: 0.5, density: 0.5, sun: 0xff8a4a, sunPower: 2.4, exposure: 1.25, env: 1.5, night: 1.0, fog: [0.0013, 0.006, 0.9], shafts: 0.9, hemi: 0.4 },
+  golden: { name: 'Golden hour', elevation: 21, azimuth: 214, rayleigh: 1.9, mie: 0.0035, coverage: 0.42, density: 0.42, sun: 0xffc58a, sunPower: 9.2, exposure: 0.88, env: 1.35, night: 0.22, fog: [0.00085, 0.0062, 0.85], shafts: 0.55, hemi: 0.8 },
+  day: { name: 'Midday', elevation: 52, azimuth: 205, rayleigh: 1.15, mie: 0.004, coverage: 0.36, density: 0.4, sun: 0xfff1dc, sunPower: 7.6, exposure: 0.77, env: 1.15, night: 0.0, fog: [0.0008, 0.0052, 0.9], shafts: 0.45, hemi: 0.6 },
+  dusk: { name: 'Dusk', elevation: 3.2, azimuth: 236, rayleigh: 2.6, mie: 0.006, coverage: 0.5, density: 0.5, sun: 0xff8a4a, sunPower: 2.4, exposure: 1.4, env: 1.5, night: 1.0, fog: [0.0013, 0.006, 0.9], shafts: 0.9, hemi: 0.4 },
 };
 
 export function createSky(renderer, scene) {

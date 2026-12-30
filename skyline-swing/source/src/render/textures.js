@@ -67,19 +67,19 @@ T layer(vec2 uv) {
     vec3 c = vec3(0.92) * mix(vec3(1.06, 0.98, 0.95), vec3(0.72, 0.66, 0.66), r * r) * (0.82 + 0.3 * fine);
     t.alb = mix(vec3(0.86, 0.9, 0.92) * (0.75 + 0.2 * fine), c, m); t.h = m * (0.62 + 0.12 * r) + 0.13 * fine; t.rough = mix(0.95, 0.8, m); t.ao = mix(0.6, 1.0, m);
   } else if (uLayer == 2) { // limestone ashlar
-    vec3 b = bond(uv, vec2(3.0, 6.0), 0.5); float r = h1(b.yz + 9.0), m = smoothstep(0.008, 0.03, b.x);
-    t.alb = vec3(0.86 + 0.12 * r) * (0.84 + 0.2 * big) * (0.93 + 0.1 * fine) * mix(0.62, 1.0, m); t.h = m * 0.6 + 0.07 * fine + 0.05 * r; t.rough = 0.8 + 0.1 * fine; t.ao = mix(0.55, 1.0, m);
+    vec3 b = bond(uv, vec2(3.0, 6.0), 0.5); float r = h1(b.yz + 9.0), m = smoothstep(0.004, 0.016, b.x), pit = smoothstep(0.62, 0.8, fbm(uv + 0.21, 48.0, 3)), vein = fbm(uv * vec2(1.0, 1.0) + 0.4, 9.0, 4);
+    t.alb = vec3(0.92 + 0.05 * r) * (0.74 + 0.34 * big) * (0.86 + 0.18 * vein) * (0.9 + 0.14 * fine) * (1.0 - 0.18 * pit) * mix(0.74, 1.0, m); t.alb *= mix(vec3(1.0, 0.97, 0.92), vec3(0.97, 0.99, 1.0), vein); t.h = m * 0.5 + 0.09 * fine + 0.03 * r - 0.12 * pit; t.rough = 0.8 + 0.1 * fine; t.ao = mix(0.55, 1.0, m);
   } else if (uLayer == 3) { // brushed metal panels
     vec3 b = bond(uv, vec2(2.0, 3.0), 0.0); float m = smoothstep(0.004, 0.014, b.x), br = vn(uv * vec2(6.0, 256.0), 256.0);
     t.alb = vec3(0.86 + 0.08 * h1(b.yz + 5.0)) * (0.95 + 0.07 * br) * mix(0.35, 1.0, m); t.h = m * 0.6 + 0.012 * br + 0.05 * fbm(uv, 4.0, 2); t.rough = 0.34 + 0.14 * br + 0.18 * big; t.ao = mix(0.5, 1.0, m);
   } else if (uLayer == 4) { // asphalt with aggregate and cracks
-    vec3 v = voronoi(uv, 150.0); vec3 k = voronoi(uv + 0.015 * vec2(fbm(uv, 12.0, 3), fbm(uv.yx, 12.0, 3)), 5.0);
-    float st = smoothstep(0.02, 0.3, v.x), crack = smoothstep(0.012, 0.003, k.x) * smoothstep(0.66, 0.8, fbm(uv + 0.37, 4.0, 3));
-    t.alb = vec3(0.62 + 0.34 * h1(v.yz) * st) * (0.78 + 0.36 * big) * mix(1.0, 0.35, crack); t.h = 0.5 + 0.10 * st * h1(v.yz + 2.0) - 0.3 * crack + 0.2 * big; t.rough = 0.86 - 0.12 * st; t.ao = 0.8 + 0.2 * st - 0.4 * crack;
+    vec3 v = voronoi(uv, 250.0); vec3 k = voronoi(uv + 0.075 * vec2(fbm(uv, 9.0, 5), fbm(uv.yx + 0.3, 9.0, 5)), 4.0);
+    float st = smoothstep(0.02, 0.3, v.x), crack = smoothstep(0.011, 0.002, k.x) * smoothstep(0.62, 0.76, fbm(uv + 0.37, 3.0, 3)) * (0.5 + 0.5 * fine);
+    float stone = h1(v.yz); t.alb = vec3(0.46 + 0.62 * stone * stone * (0.55 + 0.45 * st)) * mix(vec3(1.0), vec3(1.06, 1.0, 0.92), h1(v.yz + 9.0)) * (0.74 + 0.4 * big) * (0.86 + 0.24 * fine) * mix(1.0, 0.45, crack); t.h = 0.5 + 0.075 * st * h1(v.yz + 2.0) - 0.3 * crack + 0.2 * big; t.rough = 0.86 - 0.12 * st; t.ao = 0.9 + 0.1 * st - 0.35 * crack;
   } else if (uLayer == 5) { // pavement flags: 1.5 m squares on a 3 m tile
     vec3 b = bond(uv, vec2(2.0, 2.0), 0.0); float m = smoothstep(0.004, 0.012, b.x), r = h1(b.yz + 4.0);
-    float gum = smoothstep(0.24, 0.16, length(fract(uv * 17.0) - 0.25 - 0.5 * h2(mod(floor(uv * 17.0), 17.0)))) * step(0.82, h1(mod(floor(uv * 17.0), 17.0) + 3.0));
-    t.alb = vec3(0.78 + 0.13 * r) * (0.8 + 0.26 * big) * (0.92 + 0.12 * fine) * mix(0.45, 1.0, m) * (1.0 - 0.35 * gum); t.h = 0.6 * m + 0.08 * fine; t.rough = 0.82 + 0.1 * fine; t.ao = mix(0.55, 1.0, m);
+    float gum = smoothstep(0.24, 0.16, length(fract(uv * 17.0) - 0.25 - 0.5 * h2(mod(floor(uv * 17.0), 17.0)))) * step(0.93, h1(mod(floor(uv * 17.0), 17.0) + 3.0)); float grit = fbm(uv + 0.1, 128.0, 2), blot = smoothstep(0.52, 0.75, fbm(uv + 0.63, 5.0, 5));
+    t.alb = vec3(0.8 + 0.09 * r) * (0.74 + 0.34 * big) * (0.78 + 0.4 * grit) * (1.0 - 0.17 * blot) * mix(0.5, 1.0, m) * (1.0 - 0.2 * gum); t.h = 0.6 * m + 0.08 * fine; t.rough = 0.82 + 0.1 * fine; t.ao = mix(0.55, 1.0, m);
   } else if (uLayer == 6) { // roof membrane with ballast
     vec3 v = voronoi(uv, 128.0); float r = h1(v.yz), s = smoothstep(0.0, 0.35, v.x);
     t.alb = vec3(0.66 + 0.34 * r) * (0.78 + 0.22 * s) * (0.66 + 0.5 * big); t.h = s * (0.14 + 0.12 * r) + 0.2 * big; t.rough = 0.92; t.ao = 0.75 + 0.25 * s;
@@ -155,13 +155,14 @@ export function leafAtlas(rng) {
   for (let t = 0; t < 4; t++) {
     const ox = (t % 2) * S / 2, oy = Math.floor(t / 2) * S / 2, R = S / 4;
     g.save(); g.beginPath(); g.rect(ox + 2, oy + 2, S / 2 - 4, S / 2 - 4); g.clip(); g.translate(ox + R, oy + R);
-    for (let i = 0; i < 95; i++) {
-      const a = rng.range(0, Math.PI * 2), r = Math.sqrt(rng.next()) * R * 0.8, l = rng.range(11, 21), w = l * rng.range(0.42, 0.6);
-      const v = Math.floor(rng.range(150, 255));
+    g.strokeStyle = 'rgb(70,70,70)'; g.lineWidth = 2; for (let i = 0; i < 9; i++) { const a = rng.range(0, Math.PI * 2); g.beginPath(); g.moveTo(0, 0); g.quadraticCurveTo(Math.cos(a + 0.4) * R * 0.4, Math.sin(a + 0.4) * R * 0.4, Math.cos(a) * R * 0.78, Math.sin(a) * R * 0.78); g.stroke(); }
+    for (let i = 0; i < 210; i++) { // dark leaves underneath, sunlit ones on top
+      const a = rng.range(0, Math.PI * 2), r = Math.sqrt(rng.next()) * R * (0.76 + 0.12 * Math.sin(a * 5 + t)), l = rng.range(8, 15), w = l * rng.range(0.4, 0.62);
+      const v = Math.floor(70 + 150 * (i / 210) + rng.range(-25, 35));
       g.save(); g.translate(Math.cos(a) * r, Math.sin(a) * r); g.rotate(rng.range(0, Math.PI * 2));
       g.fillStyle = `rgb(${v},${v},${v})`;
       g.beginPath(); g.moveTo(0, -l); g.quadraticCurveTo(w, 0, 0, l); g.quadraticCurveTo(-w, 0, 0, -l); g.fill();
-      g.strokeStyle = 'rgba(80,80,80,.5)'; g.lineWidth = 1; g.beginPath(); g.moveTo(0, -l); g.lineTo(0, l); g.stroke();
+      g.strokeStyle = 'rgba(50,50,50,.35)'; g.lineWidth = 1; g.beginPath(); g.moveTo(0, -l); g.lineTo(0, l); g.stroke();
       g.restore();
     }
     g.restore();

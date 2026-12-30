@@ -81,17 +81,19 @@ vec3 reflectWorld(vec3 dir, float rough, vec3 sky) {
     vec2 e = smoothstep(vec2(0.0), vec2(0.03), uv) * smoothstep(vec2(0.0), vec2(0.03), 1.0 - uv);
     c = mix(c, textureLod(uPlanar, uv, rough * 5.0).rgb, gPlanar * e.x * e.y);
   }
-  return c;
+  return mix(vec3(dot(c, vec3(0.3, 0.59, 0.11))), c, 0.8);
 }`;
 
 const chunk = THREE.ShaderChunk;
 const ENV = chunk.envmap_physical_pars_fragment.replace(
   /return envMapColor\.rgb \* envMapIntensity;/,
-  'return reflectWorld( reflectVec, roughness, envMapColor.rgb ) * envMapIntensity;');
+  'vec3 skyc = envMapColor.rgb; skyc = mix( vec3( dot( skyc, vec3( 0.3, 0.59, 0.11 ) ) ), skyc, 0.72 ); return reflectWorld( reflectVec, roughness, skyc ) * envMapIntensity;')
+  // Street canyons are filled by light bounced off walls, not by bare blue sky.
+  .replace('return PI * envMapColor.rgb * envMapIntensity;', 'vec3 fill = envMapColor.rgb; return PI * mix( vec3( dot( fill, vec3( 0.3, 0.59, 0.11 ) ) ) * vec3( 1.05, 1.0, 0.93 ), fill, 0.42 ) * envMapIntensity;');
 const LIGHTS = chunk.lights_fragment_begin.replace(
   /getSunShadow\( sunShadowMap\[ i \], sunLightShadow, UNROLLED_LOOP_INDEX \)/,
   'getSunShadow( sunShadowMap[ i ], sunLightShadow, UNROLLED_LOOP_INDEX ) * S.sun');
-if (ENV === chunk.envmap_physical_pars_fragment || LIGHTS === chunk.lights_fragment_begin) throw new Error('three.js shader chunks changed; update render/surface.js');
+if (ENV === chunk.envmap_physical_pars_fragment || !ENV.includes('vec3 fill') || LIGHTS === chunk.lights_fragment_begin) throw new Error('three.js shader chunks changed; update render/surface.js');
 
 /**
  * @param o.name      unique program key
