@@ -11,9 +11,9 @@ I study Industrial and Production Engineering at BUET. The site has my travel st
 | Project | What it is | Open | Folder |
 |---|---|---|---|
 | Operation Nasif | 3D shooter game | [Play](https://nasifahammed.github.io/operation-nasif/) | [operation-nasif](operation-nasif) |
+| Stormrider | 3D speedboat race in a storm | [Play](https://nasifahammed.github.io/stormrider/) | [stormrider](stormrider) |
 | The Wings of Ibn Firnas | Four-minute 3D film | [Watch](https://nasifahammed.github.io/ibn-firnas/) | [ibn-firnas](ibn-firnas) |
 | A house, a tree and the sun | Crayon drawing that turns 3D | [Open](https://nasifahammed.github.io/house-tree-sun/) | [house-tree-sun](house-tree-sun) |
-| Handcast | Camera effect that follows your hand | [Open](https://nasifahammed.github.io/handcast/) | [handcast](handcast) |
 | Gesture Game | Slingshot game played with your hand | [Play](https://nasifahammed.github.io/gesture-game/) | [gesture-game](gesture-game) |
 
 ## How it is built
