@@ -64,7 +64,6 @@ dialog::backdrop { background: rgb(20 24 29 / .55); } dialog header { display: f
 .close { font-weight: 700; padding: 9px 18px 7px; border: 0; border-radius: 6px; background: var(--ink); color: var(--paper); cursor: pointer; } dialog :focus-visible { outline-color: var(--red); }
 fieldset { border: 0; padding: 0; margin-top: 22px; } legend { font: 700 22px/1.2 var(--display); padding: 0 0 4px; }
 fieldset label { display: flex; justify-content: space-between; align-items: center; gap: 20px; min-height: 44px; border-top: 1px solid rgb(20 24 29 / .16); font-weight: 600; }
-#song { display: flex; justify-content: space-between; align-items: center; gap: 20px; min-height: 54px; } #song[hidden], #song-file { display: none; } #song-name { font-size: 15px; overflow-wrap: anywhere; } #song-pick { flex: none; min-height: 40px; font-weight: 700; padding: 8px 14px 6px; border: 1.5px solid var(--ink); border-radius: 6px; background: transparent; cursor: pointer; }
 select { padding: 6px 10px 4px; border: 1.5px solid rgb(20 24 29 / .5); border-radius: 6px; background: #fff; min-width: 150px; } input[type="checkbox"] { width: 22px; height: 22px; accent-color: var(--red); } input[type="range"] { width: 180px; accent-color: var(--red); }
 #perf { margin-top: 16px; font-size: 14px; font-variant-numeric: tabular-nums; }
 
