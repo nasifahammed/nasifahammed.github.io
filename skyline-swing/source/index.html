@@ -54,7 +54,10 @@
       <label>Mouse speed<input type="range" id="s-sensitivity" min="0.3" max="2.5" step="0.05"></label>
       <label>Invert up and down<input type="checkbox" id="s-invert"></label>
       <label>Show controls on screen<input type="checkbox" id="s-guide"></label>
-      <label>Volume<input type="range" id="s-volume" min="0" max="1" step="0.02"></label>
+      <label>Sound volume<input type="range" id="s-volume" min="0" max="1" step="0.02"></label>
+      <label>Music<select id="s-music"><option value="beat">City beat</option><option value="own">My own song</option><option value="off">Off</option></select></label>
+      <label>Music volume<input type="range" id="s-musicVolume" min="0" max="1" step="0.02"></label>
+      <div class="song" id="song" hidden><span id="song-name" role="status"></span><input type="file" id="song-file" accept="audio/*" aria-labelledby="song-name"><button type="button" id="song-pick">Choose a song</button></div>
     </fieldset>
     <p id="perf"></p>
   </form>

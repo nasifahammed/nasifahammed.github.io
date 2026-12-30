@@ -21,11 +21,14 @@ export class UI {
     const click = (id, fn) => $(id).addEventListener('click', () => { act.sound(); fn(); });
     click('play', act.play); click('open-settings', () => { this.fill(); $('perf').textContent = act.perf(); $('settings').showModal(); }); click('restart', act.restart); click('quit', act.quit);
     $('settings').addEventListener('close', () => act.changed('close'));
-    for (const el of document.querySelectorAll('#settings select, #settings input')) el.addEventListener('input', () => { const k = el.id.slice(2); settings[k] = el.type === 'checkbox' ? el.checked : el.type === 'range' ? +el.value : el.value; act.changed(k); });
+    for (const el of document.querySelectorAll('#settings [id^="s-"]')) el.addEventListener('input', () => { const k = el.id.slice(2); settings[k] = el.type === 'checkbox' ? el.checked : el.type === 'range' ? +el.value : el.value; act.changed(k); if (k === 'music') this.song(); });
+    $('song-pick').addEventListener('click', () => $('song-file').click());
+    $('song-file').addEventListener('change', async (e) => { const f = e.target.files[0]; e.target.value = ''; if (!f) return; $('song-name').textContent = 'Opening…'; try { await act.song(f); this.song(); } catch { $('song-name').textContent = 'That file could not be played. Try an MP3.'; } });
     if (matchMedia('(hover: none) and (pointer: coarse)').matches) document.body.classList.add('no-mouse');
     this.tape = $('tape').getContext('2d'); this.guide(settings.guide);
   }
-  fill() { for (const el of document.querySelectorAll('#settings select, #settings input')) { const v = this.s[el.id.slice(2)]; if (el.type === 'checkbox') el.checked = v; else el.value = v; } }
+  fill() { for (const el of document.querySelectorAll('#settings [id^="s-"]')) { const v = this.s[el.id.slice(2)]; if (el.type === 'checkbox') el.checked = v; else el.value = v; } this.song(); }
+  song() { $('song').hidden = this.s.music !== 'own'; $('song-name').textContent = this.act.songName() || 'Pick a music file from your computer. It stays on this device.'; $('song-pick').textContent = this.act.songName() ? 'Change' : 'Choose a song'; }
   screen(name) { document.body.dataset.screen = name; $('play').textContent = name === 'paused' ? 'Resume' : 'Play'; if (name === 'menu' || name === 'paused') $('play').focus({ preventScroll: true }); }
   progress(k, text) { $('bar').style.transform = `scaleX(${k})`; $('load-text').textContent = text; }
   fail(text) { $('load-text').textContent = text; $('bar').parentElement.hidden = true; }

@@ -3,6 +3,7 @@ import * as THREE from 'three';
 import RAPIER from '@dimforge/rapier3d-compat';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { Sound } from '../audio/audio.js';
+import { Music } from '../audio/music.js';
 import { Particles } from '../fx/particles.js';
 import { LightPools } from '../fx/pools.js';
 import { Character } from '../player/character.js';
@@ -34,8 +35,8 @@ const breathe = () => new Promise((r) => setTimeout(r, 0));
 export class Game {
   constructor(canvas) {
     this.canvas = canvas; this.settings = loadSettings(); this.screen = 'loading'; this.time = 0; this.acc = 0; this.frame = 0; this.stats = { attaches: 0, releases: 0, sprint: false }; this.ends = [new THREE.Vector3(), new THREE.Vector3()]; this.fade = 0; this.cut = true;
-    this.sound = new Sound(this.settings.volume);
-    this.ui = new UI(this.settings, { play: () => this.play(), restart: () => { this.route.restart(); this.reset(); this.play(); }, quit: () => this.menu(), perf: () => `${TIERS[this.tier].label} quality, ${this.pipeline.w} × ${this.pipeline.h} pixels, about ${Math.round(1000 / Math.max(this.adaptive.avg, 1))} frames a second. ${this.props.stats.live} city objects around you.`, sound: () => this.sound.event({ type: 'ui' }), changed: (k) => this.changed(k), learned: () => { this.settings.learned = true; saveSettings(this.settings); } });
+    this.sound = new Sound(this.settings.volume); this.music = new Music(this.settings);
+    this.ui = new UI(this.settings, { play: () => this.play(), restart: () => { this.route.restart(); this.reset(); this.play(); }, quit: () => this.menu(), perf: () => `${TIERS[this.tier].label} quality, ${this.pipeline.w} × ${this.pipeline.h} pixels, about ${Math.round(1000 / Math.max(this.adaptive.avg, 1))} frames a second. ${this.props.stats.live} city objects around you.`, sound: () => this.sound.event({ type: 'ui' }), changed: (k) => this.changed(k), song: (f) => this.music.choose(f), songName: () => this.music.name, learned: () => { this.settings.learned = true; saveSettings(this.settings); } });
   }
 
   async load() {
@@ -103,11 +104,11 @@ export class Game {
     if (k === 'time') { this.sky.set(s.time); this.reflections.configure(this.q, this.pipeline.w, this.pipeline.h); G.uProbe.value = G.uSkyCube.value; }
     if (k === 'adaptive') { this.adaptive.enabled = s.adaptive; this.adaptive.reset(); this.resize(); }
     if (k === 'motion') this.pipeline.configure({ ...this.q, blur: this.q.blur && s.motion });
-    if (k === 'shake') this.rig.shakeOn = s.shake; if (k === 'volume') this.sound.set(s.volume); if (k === 'guide') this.ui.guide(s.guide);
+    if (k === 'shake') this.rig.shakeOn = s.shake; if (k === 'volume') this.sound.set(s.volume); if (k === 'music' || k === 'musicVolume') this.music.apply(); if (k === 'guide') this.ui.guide(s.guide);
   }
 
   // Screens
-  play() { this.sound.start(); this.sound.pause(false); this.rig.shakeOn = this.settings.shake; if (this.screen === 'menu') { this.reset(true); } this.screen = 'play'; this.ui.screen('play'); this.input.start(); document.activeElement?.blur(); }
+  play() { this.sound.start(); if (this.sound.ctx && !this.music.ctx) this.music.start(this.sound.ctx); this.sound.pause(false); this.rig.shakeOn = this.settings.shake; if (this.screen === 'menu') { this.reset(true); } this.screen = 'play'; this.ui.screen('play'); this.input.start(); document.activeElement?.blur(); }
   pause() { if (this.screen !== 'play') return; this.screen = 'paused'; this.input.stop(); this.sound.pause(true); this.ui.screen('paused'); }
   menu(silent) { this.screen = 'menu'; this.input.stop(); this.route.restart(); this.player.teleport(this.home, this.home.yaw); this.player.events.length = 0; this.settle(); if (!silent) { this.sound.pause(true); this.ui.screen('menu'); } }
   reset(home) { const at = home === true ? null : this.route.respawn; this.player.teleport(at ?? this.home, at ? Math.atan2(this.route.current.x - at.x, this.route.current.z - at.z) : this.home.yaw); this.settle(); if (home === true || !at) this.player.distance = 0; }
@@ -161,7 +162,7 @@ export class Game {
     // Too close for a body: a wall behind the player has pushed the camera in.
     this.hero.root.visible = c.position.distanceTo(this.pos) > 0.9;
     this.props.update(this.pos, c.position, this.frustum, this.traffic.cars, this.crowd.people, this.time); this.buildings.update(c.position, this.q.trim); this.pools.update(this.props.near.streetlight, this.traffic.cars); this.sky.update(dt, c);
-    if (this.screen === 'play') { const d = this.route.update(dt, p); this.stats.sprint = !!this.input.down.shift; this.sound.update(dt, p, this.traffic.nearest(p.pos), c); this.ui.update({ p, pos: this.pos, camera: c, route: this.route, routeDistance: d, stats: this.stats, layout: this.layout, floor: p.state === 'ground' ? p.height : Math.max(0, p.floorY) }); }
+    if (this.screen === 'play') { const d = this.route.update(dt, p); this.stats.sprint = !!this.input.down.shift; this.music.mood(smoothstep(8, 42, p.speed)); this.sound.update(dt, p, this.traffic.nearest(p.pos), c); this.ui.update({ p, pos: this.pos, camera: c, route: this.route, routeDistance: d, stats: this.stats, layout: this.layout, floor: p.state === 'ground' ? p.height : Math.max(0, p.floorY) }); }
     this.route.group.visible = this.screen === 'play'; this.fade += (1 - this.fade) * damp(this.screen === 'menu' ? 2.5 : 6, dt);
   }
 

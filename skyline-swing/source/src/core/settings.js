@@ -1,6 +1,6 @@
 /** Player preferences, kept in localStorage when the browser allows it. */
 const KEY = 'skyline-swing';
-export const DEFAULTS = { quality: 'auto', adaptive: true, time: 'golden', motion: !matchMedia('(prefers-reduced-motion: reduce)').matches, shake: !matchMedia('(prefers-reduced-motion: reduce)').matches, sensitivity: 1, invert: false, volume: 0.8, guide: true, best: 0, learned: false };
+export const DEFAULTS = { quality: 'auto', adaptive: true, time: 'golden', motion: !matchMedia('(prefers-reduced-motion: reduce)').matches, shake: !matchMedia('(prefers-reduced-motion: reduce)').matches, sensitivity: 1, invert: false, volume: 0.8, music: 'beat', musicVolume: 0.6, guide: true, best: 0, learned: false };
 
 export function loadSettings() {
   let saved = {}; try { saved = JSON.parse(localStorage.getItem(KEY)) ?? {}; } catch { /* private mode */ }
