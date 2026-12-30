@@ -635,6 +635,8 @@ const route = () => {
   if (id !== "home") enter($(id));
 };
 addEventListener("hashchange", route);
+// The site always opens on Home, even from an old link such as #skills. Only the browser's Back button, for example from a game, returns to the page you left.
+if (location.hash && performance.getEntriesByType("navigation")[0]?.type !== "back_forward") history.replaceState(null, "", location.pathname + location.search);
 route();
 
 const start = saved => {
