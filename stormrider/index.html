@@ -11,20 +11,19 @@
     <script type="module" crossorigin src="./assets/index-BfPSQVwx.js"></script>
     <link rel="stylesheet" crossorigin href="./assets/index-QDefR0nS.css">
     <style>
-      /* Nasif's logo and name on the game's menu */
-      .by{display:block;width:0;min-width:100%;margin-top:14px;color:#d5e0e5;font-size:15px;text-decoration:none}
-      .by:hover .who{text-decoration:underline;text-underline-offset:4px}
+      /* Nasif's logo on the game's menu */
+      .by{display:block}
       .by img{position:absolute;top:calc(clamp(12px,3vw,32px) + env(safe-area-inset-top,0px));right:calc(clamp(12px,3vw,32px) + env(safe-area-inset-right,0px));width:clamp(112px,15vw,200px);height:auto}
     </style>
   </head>
   <body>
     <div id="root"></div>
     <script>
-      // puts the logo and name in the menu each time the game shows it
+      // puts the logo in the menu each time the game shows it
       {
         const by = document.createElement("a");
         by.className = "by"; by.href = "../"; by.title = "Open Nasif's portfolio";
-        by.innerHTML = '<img src="../images/nasif-logo.svg" width="3164" height="880" alt="NASIF logo"><span class="who">Made by Nasif Ahammed Chy, 2026</span>';
+        by.innerHTML = '<img src="../images/nasif-logo.svg" width="3164" height="880" alt="NASIF logo">';
         const put = () => { const m = document.querySelector(".menu-main"); if (m && by.parentNode !== m) m.append(by); };
         new MutationObserver(put).observe(document.getElementById("root"), { childList: true, subtree: true });
         put();
