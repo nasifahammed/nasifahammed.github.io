@@ -13,6 +13,7 @@ h1,h2{font-family:Amiri,"Times New Roman",serif;font-weight:400;line-height:1.05
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;min-height:44px;min-width:44px;border-radius:8px}button:focus-visible,input:focus-visible{outline:2px solid var(--clay);outline-offset:2px}
 [hidden]{display:none!important}
 #intro{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:calc(24px + var(--st)) max(6vw,20px) calc(max(7vh,26px) + var(--sb));background:linear-gradient(180deg,#140e1200 25%,#140e12c9 78%,#140e12f2);transition:opacity 1s}
+.nasif{position:absolute;z-index:2;top:calc(clamp(12px,3vw,32px) + env(safe-area-inset-top,0px));right:calc(clamp(12px,3vw,32px) + env(safe-area-inset-right,0px));width:clamp(112px,15vw,200px);height:auto;pointer-events:none}
 #intro.cold{background:var(--night)}#intro.off{opacity:0;pointer-events:none}
 #intro h1{font-size:clamp(40px,7vw,84px);max-width:11ch}#intro p{max-width:50ch;margin:14px 0 22px;color:var(--dim);font-size:18px}
 .row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}.cta{background:var(--clay);color:#1b0d06;font-weight:700;font-size:18px;padding:0 26px;min-height:52px}.cta:hover{background:#ea8450}.alt{border:1.5px solid #f7ead273;padding:0 22px;min-height:52px}.alt:hover{border-color:var(--ink)}
@@ -39,7 +40,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 <div id="lab"><b></b><span></span></div>
 <div id="cap" aria-live="polite"><span></span></div>
 <div id="end"><h2>Abbas ibn Firnas, 810–887</h2><p>Poet, inventor and astronomer of al-Andalus. His flight comes to us through al-Maqqari, who wrote seven centuries later from older sources, and through a line by the Córdoban poet Mu’min ibn Said.</p></div>
-<section id="intro" class="cold"><h1>The Wings of Ibn Firnas</h1><p>In 9th-century Córdoba, a man past sixty dressed a pair of wings in silk and feathers, and jumped. A film in ten chapters, with sound.</p>
+<section id="intro" class="cold"><img class="nasif" src="../images/nasif-logo.svg" width="3164" height="880" alt="NASIF logo"><h1>The Wings of Ibn Firnas</h1><p>In 9th-century Córdoba, a man past sixty dressed a pair of wings in silk and feathers, and jumped. A film in ten chapters, with sound.</p>
 <div id="load"><div><i></i></div><span>Preparing</span></div><div class="row" id="go" hidden><button class="cta" id="play">Play the film</button><button class="alt" id="roam">Explore the city</button></div><p style="font-size:15px;margin-top:20px">Made by Nasif Ahammed Chy, 2026</p></section>
 <div id="bar"><div id="seek" role="slider" tabindex="0" aria-label="Film position" aria-valuemin="0"><div id="fill"></div><div id="knob"></div></div>
 <div class="ctl"><button id="pp" aria-label="Play or pause"></button><button id="back" aria-label="Previous chapter"><svg viewBox="0 0 24 24"><path d="M18 5 9 12l9 7zM6 5v14"/></svg></button><button id="next" aria-label="Next chapter"><svg viewBox="0 0 24 24"><path d="m6 5 9 7-9 7zM18 5v14"/></svg></button><span id="time"></span><span id="chap"></span>

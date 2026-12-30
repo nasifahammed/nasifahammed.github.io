@@ -12,15 +12,9 @@
     <link rel="stylesheet" crossorigin href="./assets/index-QDefR0nS.css">
     <style>
       /* Nasif's logo and name on the game's menu */
-      .by{display:flex;align-items:center;gap:12px;width:0;min-width:100%;margin-top:18px;color:#d5e0e5;font-size:15px;text-decoration:none}
+      .by{display:block;width:0;min-width:100%;margin-top:14px;color:#d5e0e5;font-size:15px;text-decoration:none}
       .by:hover .who{text-decoration:underline;text-underline-offset:4px}
-      .by .tile{--h:150px;position:relative;flex:none;width:var(--h);height:calc(var(--h)*.36);border-radius:8px;background:radial-gradient(90% 90% at 100% 100%,#b3282f,#b3282f00),radial-gradient(80% 80% at 0 0,#7d231c,#7d231c00),#33150f}
-      .by svg{position:absolute;left:50%;top:50%;width:calc(var(--h)*.8);transform:translate(-50%,-50%);fill:#fff}
-      @media (width>760px) and (height>560px) and (pointer:fine){
-        .by{margin-top:2px}
-        .by .tile{--h:min(330px,100vh - 410px);position:absolute;top:0;right:clamp(20px,4.2vw,64px);width:calc(var(--h)*.36);height:var(--h);border-radius:0 0 14px 14px}
-        .by svg{transform:translate(-50%,-50%) rotate(90deg)}
-      }
+      .by img{position:absolute;top:calc(clamp(12px,3vw,32px) + env(safe-area-inset-top,0px));right:calc(clamp(12px,3vw,32px) + env(safe-area-inset-right,0px));width:clamp(112px,15vw,200px);height:auto}
     </style>
   </head>
   <body>
@@ -30,7 +24,7 @@
       {
         const by = document.createElement("a");
         by.className = "by"; by.href = "../"; by.title = "Open Nasif's portfolio";
-        by.innerHTML = '<span class="tile"><svg viewBox="74 -700 3306 712" role="img" aria-label="NASIF"><path d="M74 0V-688H262L476 -441Q485 -431 500 -412Q515 -393 530 -374Q546 -354 554 -342L559 -344Q558 -372 558 -400Q558 -427 558 -441V-688H759V0H572L331 -275Q314 -295 302 -312Q290 -328 279 -343L274 -341Q275 -322 275 -303Q275 -284 275 -275V0ZM855 0 1106 -688H1363L1614 0H1380L1351 -97H1110L1081 0ZM1156 -251H1306L1273 -361Q1269 -373 1264 -390Q1259 -407 1254 -426Q1249 -445 1244 -464Q1239 -482 1235 -496H1227Q1223 -478 1216 -455Q1210 -432 1203 -408Q1196 -383 1189 -361ZM2018 12Q1947 12 1886 2Q1824 -9 1778 -34Q1731 -60 1704 -106Q1678 -151 1678 -220Q1678 -222 1678 -226Q1678 -229 1679 -233H1888Q1887 -229 1887 -226Q1887 -222 1887 -219Q1887 -189 1901 -173Q1915 -157 1940 -152Q1966 -146 1998 -146Q2010 -146 2024 -146Q2037 -147 2050 -150Q2062 -152 2072 -157Q2083 -162 2089 -170Q2095 -179 2095 -192Q2095 -211 2078 -222Q2061 -233 2032 -241Q2003 -249 1967 -256Q1931 -263 1892 -272Q1853 -282 1817 -297Q1781 -312 1752 -336Q1723 -359 1706 -394Q1689 -430 1689 -480Q1689 -540 1714 -582Q1739 -624 1782 -650Q1826 -676 1882 -688Q1937 -700 1998 -700Q2060 -700 2114 -688Q2169 -675 2211 -649Q2253 -623 2277 -583Q2301 -543 2302 -488V-476H2095V-480Q2095 -498 2086 -514Q2077 -530 2058 -540Q2038 -550 2006 -550Q1976 -550 1956 -544Q1935 -538 1925 -528Q1915 -517 1915 -505Q1915 -486 1932 -474Q1949 -462 1978 -454Q2007 -446 2043 -439Q2079 -432 2118 -424Q2157 -415 2193 -401Q2229 -387 2258 -364Q2287 -342 2304 -309Q2321 -276 2321 -228Q2321 -143 2282 -90Q2242 -37 2174 -12Q2105 12 2018 12ZM2443 0V-688H2664V0ZM2824 0V-688H3380V-523H3045V-405H3333V-247H3045V0Z"/></svg></span><span class="who">Made by Nasif Ahammed Chy, 2026</span>';
+        by.innerHTML = '<img src="../images/nasif-logo.svg" width="3164" height="880" alt="NASIF logo"><span class="who">Made by Nasif Ahammed Chy, 2026</span>';
         const put = () => { const m = document.querySelector(".menu-main"); if (m && by.parentNode !== m) m.append(by); };
         new MutationObserver(put).observe(document.getElementById("root"), { childList: true, subtree: true });
         put();

@@ -31,6 +31,7 @@ kbd{display:inline-block;min-width:30px;padding:0 7px;border:1px solid rgba(212,
 .btn.ghost{background:transparent;color:var(--ink);border:1px solid rgba(241,232,212,.4)}
 .sens{display:flex;gap:12px;align-items:center;flex-wrap:wrap;color:var(--dim);margin:0 0 22px}
 input[type=range]{accent-color:var(--tan);width:180px;height:44px;margin:0}
+.nasif{position:absolute;z-index:2;top:calc(clamp(12px,3vw,32px) + env(safe-area-inset-top,0px));right:calc(clamp(12px,3vw,32px) + env(safe-area-inset-right,0px));width:clamp(112px,15vw,200px);height:auto;pointer-events:none}
 .small{font-size:15px;color:var(--dim);margin:14px 0 0}
 .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:6px 0 24px}
 .stats div{border-top:2px solid rgba(212,190,144,.45);padding-top:6px}
@@ -101,6 +102,7 @@ body.touch #tip{bottom:46%;font-size:16px}
 <canvas id="c" tabindex="0" aria-label="Game view"></canvas>
 
 <div id="menu" class="screen">
+  <img class="nasif" src="../images/nasif-logo.svg" width="3164" height="880" alt="NASIF logo">
   <div class="panel">
     <h1>Operation Nasif</h1>
     <p class="lede">Dusk on the harbor. Thirty-two hostiles hold the narrow street between the warehouses and the container stacks. Fight your way down to the green flare on the quay.</p>
