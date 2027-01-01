@@ -14,6 +14,7 @@ I study Industrial and Production Engineering at BUET. The site has my travel st
 | Stormrider | 3D speedboat race in a storm | [Play](https://nasifahammed.github.io/stormrider/) | [stormrider](stormrider) |
 | Attendance tracker | App for class attendance and test marks | [Open](https://nasifahammed.github.io/attendance/) | [its own repository](https://github.com/nasifahammed/attendance) |
 | The Wings of Ibn Firnas | Four-minute 3D film | [Watch](https://nasifahammed.github.io/ibn-firnas/) | [ibn-firnas](ibn-firnas) |
+| My campus in 3D | 3D flight through the BUET campus | [Watch](https://nasifahammed.github.io/) (Skills, Made with AI) | [video](video/campus.mp4) |
 | A house, a tree and the sun | Crayon drawing that turns 3D | [Open](https://nasifahammed.github.io/house-tree-sun/) | [house-tree-sun](house-tree-sun) |
 | Gesture Game | Slingshot game played with your hand | [Play](https://nasifahammed.github.io/gesture-game/) | [gesture-game](gesture-game) |
 
