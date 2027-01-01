@@ -280,7 +280,7 @@ body:not(.inner) .panel{grid-row:1;position:static}body:not(.inner) main{grid-co
  </article>
  <article id="skill-ai" hidden>
  <h2 class="ideas">Made with AI</h2>
- <div class="shots"><div class="shot full"><video style="background:url(data:image/webp;base64,UklGRkIAAABXRUJQVlA4IDYAAAAQAgCdASoQAAkABUB8JYwCdAD1lBwcd1wwAP2w52qam3Fr9g1TlwFD4Ap4yuAJOxBAfbggAAA=) center/cover" src="video/campus.mp4" data-poster="images/v-campus.webp" aria-label="A 3D flight through the BUET campus, from the main gate over the buildings and the central field" controls muted loop playsinline preload="none"></video><p class="say"><span class="big">My campus in 3D</span>I turned a map of my campus, BUET, into this 3D world with the help of AI. The flight starts at the main gate and goes past the Civil Building, the central field, the Old Academic Building and the cafeteria. Turn the sound on for the music.<br><span class="note">A personal project, not an official BUET video.</span></p></div></div>
+ <div class="shots"><div class="shot full"><video style="background:url(data:image/webp;base64,UklGRkIAAABXRUJQVlA4IDYAAAAQAgCdASoQAAkABUB8JYwCdAD1lBwcd1wwAP2w52qam3Fr9g1TlwFD4Ap4yuAJOxBAfbggAAA=) center/cover" id="campus" src="video/campus-s.mp4" data-hd="video/campus.mp4" data-poster="images/v-campus.webp" aria-label="A 3D flight through the BUET campus, from the main gate over the buildings and the central field" controls muted loop playsinline preload="none"></video><p class="say"><span class="big">My campus in 3D</span>I turned a map of my campus, BUET, into this 3D world with the help of AI. The flight starts at the main gate and goes past the Civil Building, the central field, the Old Academic Building and the cafeteria. Turn the sound on for the music.<br><span class="note">A personal project, not an official BUET video.</span></p></div></div>
  <div class="habits">
   <div class="wide game"><picture><source type="image/avif" srcset="images/operation-nasif-800.avif 800w, images/operation-nasif-924.avif 924w" sizes="(min-width:600px) 85vw, 92vw"><img src="images/operation-nasif.webp" loading="lazy" style="background:url(data:image/webp;base64,UklGRkoAAABXRUJQVlA4ID4AAADQAQCdASoQAAoABUB8JagCdACnFKWNYADNk3QAJL0U5AT3WrRfwYUq0DGBNMJiy01h9nEoAHEy7IKFRLgAAA==) center/cover" alt="Operation Nasif gameplay: a rifle view down a harbor street with containers, warehouses and an enemy soldier"></picture><div><p class="tag">3D shooter game</p><h3>Operation Nasif</h3><p>A first-person shooter on a harbor at dusk. Get past 32 enemies and reach the green flare. It runs in the browser, on a computer or a touch screen.</p><a class="play" href="operation-nasif/">Play the game</a></div></div>
   <div class="wide game"><picture><source type="image/avif" srcset="images/stormrider-800.avif 800w, images/stormrider-1600.avif 1600w" sizes="(min-width:600px) 85vw, 92vw"><img src="images/stormrider.webp" loading="lazy" style="background:url(data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAADQAQCdASoQAAkABABoJQBOgBxKz6TNqAD8Y61Ierj90TkcHI2CuFQLQJXLlkBqzugyASfyWipHLJ5IsSvfxJ8GagFgAA==) center/cover" alt="A white and orange speedboat on rough green water, with rocky islands behind it"></picture><div><p class="tag">3D boat race</p><h3>Stormrider</h3><p>A speedboat race through a storm at sea, against five rival boats. Pick the laps, the rivals and the weather, then drift and boost around the buoys. It runs on a computer or a touch screen.</p><a class="play" href="stormrider/">Play the game</a></div></div>
@@ -557,7 +557,16 @@ SKILLS.forEach(([k]) => {
 let turn = 0;
 const still = v => new Promise(done => { const i = new Image(); i.onload = i.onerror = () => { v.poster = i.src; done(); }; i.src = v.dataset.poster; });
 const photo = i => new Promise(done => { if (i.complete && i.naturalWidth) return done(); i.addEventListener("load", done, { once: true }); i.addEventListener("error", done, { once: true }); i.loading = "eager"; });
-const loadAhead = id => {
+// The campus video is the big one: phones and slow connections get the small file, and it starts loading before the photos around it.
+const campus = $("campus"), link = navigator.connection || {};
+if (innerWidth >= 900 && !link.saveData && !/2g|3g/.test(link.effectiveType || "") && !(link.downlink < 4)) campus.src = campus.dataset.hd;
+const campusReady = () => new Promise(done => {
+  campus.preload = "auto"; campus.poster = campus.dataset.poster;
+  // the other photos wait until 20 seconds of video are in hand
+  const t = Date.now(), look = () => { const b = campus.buffered, end = b.length ? b.end(b.length - 1) : 0; if (campus.error || end - campus.currentTime > 20 || (end && end >= campus.duration - 1) || Date.now() - t > 30000) done(); else setTimeout(look, 300); };
+  look();
+});
+const loadAhead = async id => {
   const all = e => [...e.querySelectorAll("img, video[data-poster]")];
   const net = navigator.connection || {}, slow = net.saveData || /2g|3g/.test(net.effectiveType || "");
   const open = id === "home" ? [...all($("hero")), ...all($("work"))] : all($(id));
@@ -565,13 +574,14 @@ const loadAhead = id => {
   const others = PAGES.slice(1).map(([p]) => all($(p)));
   const wanted = net.saveData ? open : [...new Set([...open, ...others.flatMap(o => o.slice(0, 3)), ...(slow ? [] : [...all($("work")), ...others.flat()])])];
   const mine = ++turn, list = wanted.filter(e => !e.poster);
+  if (id === "skill-ai") { await campusReady(); if (mine !== turn) return; }
   const next = async () => { while (mine === turn && list.length) { const e = list.shift(); await (e.tagName === "VIDEO" ? still(e) : photo(e)); } };
   for (let k = 0; k < 4; k++) next();
 };
 // Videos play without sound while they are on screen, and stop when they leave it. Photos near the screen come first.
 const clips = document.querySelectorAll("main video"), calm = matchMedia("(prefers-reduced-motion:reduce)").matches;
 const photosReady = () => [...document.querySelectorAll("main img")].every(i => { const r = i.getBoundingClientRect(); return !r.height || r.bottom < 0 || r.top > innerHeight * 2 || i.complete; });
-const play = (v, tries = 0) => { if (!v.dataset.on) return; if (tries > 20 || photosReady()) v.play().catch(() => {}); else setTimeout(play, 250, v, tries + 1); };
+const play = (v, tries = 0) => { if (!v.dataset.on) return; if (v === campus || tries > 20 || photosReady()) v.play().catch(() => {}); else setTimeout(play, 250, v, tries + 1); };
 const seen = new IntersectionObserver(es => es.forEach(({ target: v, isIntersecting: on }) => { v.dataset.on = on ? 1 : ""; if (!on) v.pause(); else if (!calm) play(v); }), { threshold: .5 });
 clips.forEach(v => {
   v.muted = true;
